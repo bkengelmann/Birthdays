@@ -24,8 +24,8 @@ ok($('h1').textContent === 'Birthday Stars', 'title');
 ok(/^Today, \w{3} \d+: /.test($('#today').textContent), 'today line: ' + $('#today').textContent);
 ok(!$('.tile') && $('#plaque .mcell') && $('#plaque .dcell') && $('#plaque .dateside'), 'plaque has month peg, day peg and celebrity');
 ok(/Deck of cards \+ Tie/.test($('#today').textContent) || !/^Today, Dec 1:/.test($('#today').textContent), 'today line has both pegs');
-ok($('#scope').options[0].textContent === 'All dates (151)', 'scope all: ' + $('#scope').options[0].textContent);
-ok([...$('#scope').options].some(o => o.textContent === 'April (29)'), 'April has 29 filled (20th open)');
+ok($('#scope').options[0].textContent === 'All dates (152)', 'scope all: ' + $('#scope').options[0].textContent);
+ok([...$('#scope').options].some(o => o.textContent === 'April (30)'), 'April has all 30');
 // date to scene
 ok(/Card 1 of 20/.test($('#answers').textContent) && /0 right/.test($('.prog').textContent), 'scene session of 20 with right counter');
 const fk = keyL(when()); ok(!!BASE[fk], 'front shows a date: ' + when());
@@ -82,9 +82,9 @@ ok($$('#dlist .dot').length === 31 && $$('#v-cal .legend').length === 1, 'status
 click($('.row-d[data-k="03-14"]')); ok(/Marshmallow \+ Deer \+ Albert Einstein/.test($('#editor').textContent) && $('#eDrill'), 'editor shows scene and drill line');
 ok($$('#v-cal .legend').length === 1, 'still one legend after rerender');
 click($('.row-d[data-k="03-03"]')); ok(/Timberlake/.test($('#eHook').value), 'Biel hook fixed');
-click($$('#mtabs button')[3]); click($('.row-d[data-k="04-20"]')); ok(/Candidates/.test($('#editor').textContent), 'Apr 20 candidates');
-click($$('#editor .chips button')[1]); $('#eHook').value = 'Gollum crouched'; click($('#eSave'));
-ok(store().edits['04-20'].n === 'Andy Serkis (Gollum)', 'Apr 20 saved');
+click($$('#mtabs button')[3]); click($('.row-d[data-k="04-20"]')); ok($('#eName').value === 'Adolf Hitler' && /Toothbrush mustache/.test($('#eHook').value) && !$('#editor .chips'), 'Apr 20 locked with hook');
+$('#eHook').value = 'Toothbrush mustache, side part'; click($('#eSave'));
+ok(store().edits['04-20'].h === 'Toothbrush mustache, side part', 'Apr 20 hook edit saved');
 click($('.row-d[data-k="04-30"]')); ok(/Apr 29 and Apr 30/.test($('#editor').textContent), 'Willie note');
 click($$('#mtabs button')[4]); ok($$('#dlist .row-d').length === 31 && $$('#dlist .row-d .n').filter(n => n.textContent.trim()).length === 31, 'May has all 31 loaded');
 click($('.row-d[data-k="05-15"]')); ok(/Mayo jar \+ Towel \+ L\. Frank Baum/.test($('#editor').textContent), 'May 15 scene: Mayo jar + Towel + L. Frank Baum');

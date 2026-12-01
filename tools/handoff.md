@@ -136,7 +136,7 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Mar 30 | Vincent van Gogh | Bandaged ear, sunflowers, wild beard |
 | Mar 31 | Christopher Walken | Wide-eyed, "more cowbell" |
 
-## April (through April 30, one open)
+## April (locked Dec 1, 2026)
 
 | Date | Celebrity | Image hook |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Apr 17 | Jennifer Garner | Alias, dimples |
 | Apr 18 | Conan O'Brien | Tall, pompadour, lanky |
 | Apr 19 | Kate Hudson | Blonde, Almost Famous |
-| Apr 20 | **OPEN** — Hitler (historically unmistakable, toothbrush mustache) vs. Andy Serkis (Gollum / mo-cap). Brian to decide. |  |
+| Apr 20 | Adolf Hitler | Toothbrush mustache, side-swept hair |
 | Apr 21 | Queen Elizabeth II | Crown, corgis, handbag |
 | Apr 22 | Jack Nicholson | Eyebrows, Joker grin, "Heeere's Johnny" |
 | Apr 23 | William Shakespeare | Bald-on-top, ruffled collar, quill |

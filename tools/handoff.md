@@ -349,6 +349,42 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Sep 29 | Jerry Lee Lewis | Great Balls of Fire, piano in flames |
 | Sep 30 | Fran Drescher | The Nanny's nasal laugh |
 
+## October (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Oct 1 | Julie Andrews | Mary Poppins floating down on her umbrella |
+| Oct 2 | Groucho Marx | Greasepaint mustache, eyebrows, cigar |
+| Oct 3 | Gwen Stefani | Platinum hair, red lips, bindi |
+| Oct 4 | Alicia Silverstone | Clueless, yellow plaid suit, "As if!" |
+| Oct 5 | Kate Winslet | Titanic, arms out at the bow, "I'm flying" |
+| Oct 6 | Brett Gelman | Murray from Stranger Things, ranting conspiracies with a vodka |
+| Oct 7 | Simon Cowell | High-waisted pants, thumbs down |
+| Oct 8 | Chevy Chase | Christmas Vacation, house blazing with lights |
+| Oct 9 | John Lennon | Round glasses, white piano, "Imagine" |
+| Oct 10 | Brett Favre | Packers green, Lambeau leap |
+| Oct 11 | Luke Perry | 90210 sideburns, leather jacket |
+| Oct 12 | Hugh Jackman | Wolverine, claws out |
+| Oct 13 | Sacha Baron Cohen | Borat in a green mankini |
+| Oct 14 | Usher | Gliding dance moves, "Yeah!" |
+| Oct 15 | Emeril Lagasse | Tossing spice, "Bam!" |
+| Oct 16 | Angela Lansbury | Murder, She Wrote, clacking a typewriter |
+| Oct 17 | Evel Knievel | Stars-and-stripes jumpsuit, motorcycle jump |
+| Oct 18 | Chuck Berry | Duck-walking with his guitar |
+| Oct 19 | Evander Holyfield | Boxing gloves, bitten ear |
+| Oct 20 | Snoop Dogg | Long braids, laid back, "fo shizzle" |
+| Oct 21 | Carrie Fisher | Princess Leia's cinnamon-bun hair |
+| Oct 22 | Christopher Lloyd | Doc Brown, wild hair, "Great Scott!" |
+| Oct 23 | Weird Al Yankovic | Accordion, Hawaiian shirt, curly hair |
+| Oct 24 | Drake | Hotline Bling dance |
+| Oct 25 | Pablo Picasso | Striped shirt, lopsided cubist face |
+| Oct 26 | Hillary Clinton | Pantsuit, waving from the podium |
+| Oct 27 | John Cleese | Ministry of Silly Walks, bowler hat |
+| Oct 28 | Joaquin Phoenix | Joker dancing down the stairs |
+| Oct 29 | Bob Ross | Big afro, happy little trees |
+| Oct 30 | Henry Winkler | The Fonz, thumbs up, "Ayyy!" |
+| Oct 31 | John Candy | Uncle Buck flipping a giant pancake |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

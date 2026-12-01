@@ -85,7 +85,7 @@ click($('.row-d[data-k="03-03"]')); ok(/Timberlake/.test($('#eHook').value), 'Bi
 click($$('#mtabs button')[3]); click($('.row-d[data-k="04-20"]')); ok($('#eName').value === 'Adolf Hitler' && /Toothbrush mustache/.test($('#eHook').value) && !$('#editor .chips'), 'Apr 20 locked with hook');
 $('#eHook').value = 'Toothbrush mustache, side part'; click($('#eSave'));
 ok(store().edits['04-20'].h === 'Toothbrush mustache, side part', 'Apr 20 hook edit saved');
-click($('.row-d[data-k="04-30"]')); ok(/Apr 29 and Apr 30/.test($('#editor').textContent), 'Willie note');
+click($('.row-d[data-k="04-30"]')); ok(/Kirsten Dunst/.test($('#editor').textContent) && !/Willie/.test($('#editor').textContent), 'Apr 30 is Kirsten Dunst');
 click($$('#mtabs button')[4]); ok($$('#dlist .row-d').length === 31 && $$('#dlist .row-d .n').filter(n => n.textContent.trim()).length === 31, 'May has all 31 loaded');
 click($('.row-d[data-k="05-15"]')); ok(/Mayo jar \+ Towel \+ L\. Frank Baum/.test($('#editor').textContent), 'May 15 scene: Mayo jar + Towel + L. Frank Baum');
 click($('.row-d[data-k="05-31"]')); ok(/Clint Eastwood/.test($('#editor').textContent) && /Make my day/.test($('#eHook').value), 'May 31 Clint Eastwood with hook');

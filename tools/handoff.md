@@ -169,7 +169,7 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Apr 27 | Ulysses S. Grant | Civil War general, beard, cigar |
 | Apr 28 | Jay Leno | Chin, Tonight Show desk |
 | Apr 29 | Jerry Seinfeld | Standup mic, "what's the deal with..." |
-| Apr 30 | Willie Nelson | Long braids, bandana, guitar Trigger |
+| Apr 30 | Kirsten Dunst | Marie Antoinette in a giant gown, slicing a tower of cake |
 
 ## May (loaded Dec 1, 2026)
 

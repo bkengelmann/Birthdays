@@ -1,0 +1,481 @@
+<title>Birthday Stars</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1f1d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Birthday Stars">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a nightly drill toy
+   IDEA the Hollywood Walk of Fame: every date is a star in the sidewalk
+   PICTURE one big pink terrazzo star with a brass rim and a brass date medallion
+   COLOUR charcoal terrazzo ground, coral-pink star, brass, warm off-white ink
+   TYPE Oswald (brass sidewalk lettering) + Barlow
+   LAYOUT phone: title, star tile, answers, bottom tabs; wide: star left, answers right */
+:root{color-scheme:dark;--bg:#1f1d22;--panel:#2a282e;--line:#3d3a41;--ink:#f3ece0;--dim:#b9b0a3;--pink:#e3a19c;--pink2:#cf8781;--brass:#d2ad62;--brass2:#a8802f;--brassInk:#5a3d0e;--ok:#9ccf9f;--warn:#e8b65a;--bad:#ef7470}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 20% 30%,#3a363d 1px,transparent 1.7px),radial-gradient(circle at 70% 60%,#4a4436 1px,transparent 1.8px),radial-gradient(circle at 40% 85%,#2c2a30 1.6px,transparent 2.3px);background-size:23px 23px,31px 31px,17px 17px;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit;touch-action:manipulation}
+.wrap{max-width:1040px;margin:0 auto;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:20px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:700 34px/1.05 Oswald,Impact,sans-serif;letter-spacing:.01em;margin:0;color:var(--brass);text-transform:uppercase}
+h2{font:600 22px/1.15 Oswald,Impact,sans-serif;margin:0 0 10px;color:var(--brass);text-transform:uppercase;letter-spacing:.02em}
+.today{color:var(--dim);font-size:15px}
+.today b{color:var(--ink);font-weight:600}
+.view[hidden]{display:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:8px 12px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--brass);color:#24180a}
+select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:16px}
+.train{display:grid;gap:18px;align-items:start}
+@media(min-width:820px){.train{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
+.tile{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:400/420;user-select:none}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#starTxt{position:absolute;left:21%;right:21%;top:30%;height:17%;display:flex;align-items:center;justify-content:center;text-align:center;font:600 30px/1.02 Oswald,Impact,sans-serif;text-transform:uppercase;color:var(--brassInk);letter-spacing:.01em;overflow:hidden;text-shadow:0 1px 0 rgba(255,235,220,.45)}
+#starTxt.big{font-size:clamp(34px,11vw,50px)}
+#medal{position:absolute;left:41%;width:18%;top:82.6%;height:16.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1 Oswald,Impact,sans-serif;color:#3a2808;text-transform:uppercase}
+#medal span:last-child{font-size:22px}
+.hook{min-height:3.2em;text-align:center;margin:10px auto 0;max-width:440px;font-size:17px}
+.hook .note{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.prog{display:flex;justify-content:space-between;color:var(--dim);font-size:14px;margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--brass);width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#353239;font-weight:600;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--brass);border-color:var(--brass);color:#24180a}
+.btn.good{background:#2f4331;border-color:#4d6e50;color:var(--ok)}
+.btn.bad{background:#4a2c2c;border-color:#7a4140;color:#ffb3b0}
+.btn:focus-visible,.seg button:focus-visible,.cell:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.choices{display:grid;gap:10px}
+.choices .btn{justify-content:flex-start;text-align:left}
+.btn.right{background:#2f4331;border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:#4a2c2c;border-color:var(--bad);color:#ffb3b0}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.months .btn,.days .btn{min-height:42px;padding:4px;font-size:15px}
+.btn.sel{background:var(--brass);color:#24180a;border-color:var(--brass)}
+.muted{color:var(--dim);font-size:14px}
+.misses{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.misses li{border-left:3px solid var(--bad);padding-left:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.mtabs .btn{min-height:40px;flex:0 0 auto;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--dim);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.cell{position:relative;min-height:70px;padding:7px 8px;border-radius:12px;background:#2f2c33;border:1px solid var(--line);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.cell .d{font:600 18px/1 Oswald,Impact,sans-serif;color:var(--brass)}
+.cell .n{font-size:13px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cell::after{content:"";position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--c,#6d6873)}
+.cell.empty{border-style:dashed;background:transparent}
+.cell.empty::after{display:none}
+.cell.open{border-color:var(--warn);border-style:dashed}
+.cell.on{outline:2px solid var(--brass)}
+.s-new{--c:#6d6873}.s-shaky{--c:var(--warn)}.s-strong{--c:var(--ok)}.s-miss{--c:var(--bad)}
+.calgrid{display:grid;gap:18px}
+@media(min-width:820px){.calgrid{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.calgrid .panel{position:sticky;top:12px}}
+label{display:block;font-size:14px;color:var(--dim);margin:10px 0 4px}
+input[type=text],textarea{width:100%;background:#1f1d22;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips .btn{min-height:38px;font-size:14px;padding:6px 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.plist li{background:#2f2c33;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.plist .who{font-weight:600}
+.plist .when{font:600 16px Oswald,Impact,sans-serif;color:var(--brass);white-space:nowrap}
+.plist .img{grid-column:1/-1;color:var(--dim);font-size:14px}
+.plist .x{grid-column:2;grid-row:1;background:none;border:0;color:var(--dim);cursor:pointer;font-size:14px;padding:0}
+.formrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+.pegs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
+.cols{display:grid;gap:18px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#17161a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{background:none;border:0;padding:10px 4px 12px;font:600 15px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);cursor:pointer}
+nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--brass)}
+@media(max-width:420px){h1{font-size:28px}.seg button{padding:8px 9px}}
+@media(prefers-reduced-motion:no-preference){.tile.flip svg .starg{animation:pop .35s ease}}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.starg{transform-origin:200px 185px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Birthday Stars</h1>
+    <div class="today" id="today"></div>
+  </header>
+
+  <section class="view" id="v-train">
+    <div class="controls">
+      <div class="seg" id="modes" role="group" aria-label="Drill">
+        <button data-m="flash" aria-pressed="true">Flash</button>
+        <button data-m="pick" aria-pressed="false">Pick</button>
+        <button data-m="day" aria-pressed="false">Name the day</button>
+        <button data-m="mix" aria-pressed="false">Mix</button>
+      </div>
+      <select id="scope" aria-label="Which dates"></select>
+      <select id="len" aria-label="Session length">
+        <option value="10">10 cards</option>
+        <option value="20" selected>20 cards</option>
+        <option value="all">All of them</option>
+      </select>
+    </div>
+    <div class="train">
+      <div>
+        <div class="tile" id="tile">
+          <svg viewBox="0 0 400 420" aria-hidden="true">
+            <defs>
+              <pattern id="spk" width="40" height="40" patternUnits="userSpaceOnUse">
+                <rect width="40" height="40" fill="#e3a19c"/>
+                <circle cx="6" cy="9" r="1.4" fill="#f4c7c1"/><circle cx="27" cy="5" r="1" fill="#b56f6a"/><circle cx="19" cy="22" r="1.6" fill="#f2d6cf"/><circle cx="33" cy="30" r="1.2" fill="#c47c76"/><circle cx="9" cy="33" r="1" fill="#fbe1da"/><circle cx="36" cy="16" r=".9" fill="#a5615c"/>
+              </pattern>
+              <pattern id="spk2" width="34" height="34" patternUnits="userSpaceOnUse">
+                <rect width="34" height="34" fill="#2b292e"/>
+                <circle cx="5" cy="7" r="1.3" fill="#49444d"/><circle cx="22" cy="12" r="1" fill="#5b5346"/><circle cx="14" cy="26" r="1.5" fill="#3a363e"/><circle cx="29" cy="28" r=".9" fill="#6a6152"/>
+              </pattern>
+              <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d690"/><stop offset=".55" stop-color="#c99d48"/><stop offset="1" stop-color="#8f6a24"/></linearGradient>
+              <radialGradient id="medalg" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".6" stop-color="#cfa452"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
+            </defs>
+            <rect x="2" y="2" width="396" height="416" rx="14" fill="url(#spk2)" stroke="#45414a" stroke-width="2"/>
+            <rect x="12" y="12" width="376" height="396" rx="8" fill="none" stroke="url(#brass)" stroke-width="2" opacity=".55"/>
+            <g class="starg">
+              <polygon id="starShadow" fill="#141215" opacity=".55" transform="translate(4 6)"/>
+              <polygon id="starPoly" fill="url(#spk)" stroke="url(#brass)" stroke-width="6" stroke-linejoin="miter"/>
+              <polygon id="starInner" fill="none" stroke="#f7d9d2" stroke-width="1.5" opacity=".55"/>
+            </g>
+            <circle cx="200" cy="375" r="37" fill="#141215" opacity=".5" transform="translate(2 4)"/>
+            <circle cx="200" cy="375" r="37" fill="url(#medalg)" stroke="#7d5a1b" stroke-width="2"/>
+            <circle cx="200" cy="375" r="30" fill="none" stroke="#7d5a1b" stroke-width="1" opacity=".6"/>
+          </svg>
+          <div id="starTxt"></div>
+          <div id="medal"></div>
+        </div>
+        <div class="hook" id="hook"></div>
+      </div>
+      <div class="panel" id="answers"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-cal" hidden>
+    <h2>Calendar</h2>
+    <div class="mtabs" id="mtabs"></div>
+    <div class="legend" id="legend"></div>
+    <div class="calgrid">
+      <div class="cal" id="cal"></div>
+      <div class="panel" id="editor"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-people" hidden>
+    <div class="cols">
+      <div class="panel">
+        <h2>Your people</h2>
+        <form id="pform" autocomplete="off">
+          <label for="pname">Name</label>
+          <div class="formrow">
+            <input type="text" id="pname" placeholder="Sarah" maxlength="60">
+            <select id="pmon" aria-label="Month"></select>
+            <select id="pday" aria-label="Day"></select>
+          </div>
+          <div class="acts"><button class="btn main" type="submit">Add birthday</button></div>
+        </form>
+        <ul class="plist" id="plist"></ul>
+      </div>
+      <div class="panel" id="pquiz"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-more" hidden>
+    <div class="cols">
+      <div class="panel">
+        <h2>Month pegs</h2>
+        <p class="muted">One fixed image per month, fused with the person and the star. The grey text is only a suggestion until you type your own.</p>
+        <div class="pegs" id="pegs"></div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px">
+          <h2>Progress</h2>
+          <div id="stats"></div>
+          <div class="acts" id="resetActs"></div>
+        </div>
+        <div class="panel">
+          <h2>Backup</h2>
+          <p class="muted">Your edits, people, pegs and progress live in this browser only. Copy the backup somewhere safe now and then.</p>
+          <textarea id="exp" readonly aria-label="Backup text"></textarea>
+          <div class="acts"><button class="btn" id="copyExp">Copy backup</button></div>
+          <label for="imp">Paste a backup to load it</label>
+          <textarea id="imp"></textarea>
+          <div class="acts" id="impActs"><button class="btn" id="loadImp">Load backup</button></div>
+          <p class="muted" id="impMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav id="nav">
+  <button data-v="train" aria-current="page">Train</button>
+  <button data-v="cal">Calendar</button>
+  <button data-v="people">People</button>
+  <button data-v="more">More</button>
+</nav>
+
+<script>
+{
+const BASE = {"01-01":{"n":"Verne Troyer","h":"Mini-Me, small memorable face"},"01-02":{"n":"Cuba Gooding Jr.","h":"\"Show me the money!\""},"01-03":{"n":"Mel Gibson","h":"Mad Max / Braveheart paint"},"01-04":{"n":"Michael Stipe (R.E.M.)","h":"Bald, intense"},"01-05":{"n":"Bradley Cooper","h":"Blue eyes, scruff"},"01-06":{"n":"Rowan Atkinson (Mr. Bean)","h":"Rubber-faced grimace"},"01-07":{"n":"Nicolas Cage","h":"Wild-eyed, unmistakable"},"01-08":{"n":"Elvis Presley","h":"Pompadour, jumpsuit"},"01-09":{"n":"Richard Nixon","h":"Jowls, \"I am not a crook\""},"01-10":{"n":"Rod Stewart","h":"Spiky blond hair, raspy"},"01-11":{"n":"Mary J. Blige","h":"Sunglasses, blonde"},"01-12":{"n":"Jeff Bezos","h":"Bald, rocket"},"01-13":{"n":"Orlando Bloom","h":"Legolas with a bow"},"01-14":{"n":"LL Cool J","h":"Biceps, Kangol hat"},"01-15":{"n":"Martin Luther King Jr.","h":"Podium, \"I have a dream\""},"01-16":{"n":"Kate Moss","h":"Waif model"},"01-17":{"n":"Muhammad Ali","h":"Gloves up, \"float like a butterfly\""},"01-18":{"n":"Kevin Costner","h":"Dances with Wolves"},"01-19":{"n":"Dolly Parton","h":"Big blonde hair, rhinestones"},"01-20":{"n":"Buzz Aldrin","h":"Astronaut on the moon"},"01-21":{"n":"Geena Davis","h":"Thelma & Louise"},"01-22":{"n":"Steve Perry (Journey)","h":"Mullet, mic"},"01-23":{"n":"Tiffani Thiessen","h":"Saved by the Bell"},"01-24":{"n":"Neil Diamond","h":"Sparkly shirt, \"Sweet Caroline\""},"01-25":{"n":"Alicia Keys","h":"Piano, braids"},"01-26":{"n":"Wayne Gretzky","h":"Hockey jersey #99"},"01-27":{"n":"Mozart","h":"Powdered wig at piano"},"01-28":{"n":"Elijah Wood (Frodo)","h":"Big blue eyes, hairy feet"},"01-29":{"n":"Oprah Winfrey","h":"\"You get a car!\""},"01-30":{"n":"Christian Bale","h":"Batman cowl"},"01-31":{"n":"Justin Timberlake","h":"Ramen-noodle frosted tips"},"02-01":{"n":"Harry Styles","h":"Long hair, pearl necklace, vests"},"02-02":{"n":"Shakira","h":"Hips, blonde curls, belly dance"},"02-03":{"n":"Norman Rockwell","h":"Painter at an easel, Americana"},"02-04":{"n":"Rosa Parks","h":"Seated on a bus, defiant"},"02-05":{"n":"Cristiano Ronaldo","h":"Soccer kick, \"SIUUU\" pose"},"02-06":{"n":"Ronald Reagan","h":"President, cowboy hat"},"02-07":{"n":"Ashton Kutcher","h":"Trucker hat, Punk'd grin"},"02-08":{"n":"James Dean","h":"Leather jacket, cigarette"},"02-09":{"n":"Mia Farrow","h":"Pixie cut, Rosemary's Baby"},"02-10":{"n":"Laura Dern","h":"Jurassic Park scream"},"02-11":{"n":"Jennifer Aniston","h":"\"The Rachel\" haircut"},"02-12":{"n":"Abraham Lincoln","h":"Stovepipe hat, beard"},"02-13":{"n":"Jerry Springer","h":"Chair-throwing talk show, \"Jerry! Jerry!\""},"02-14":{"n":"Simon Pegg","h":"Shaun of the Dead"},"02-15":{"n":"Chris Farley","h":"SNL, \"in a van down by the river\""},"02-16":{"n":"Ice-T","h":"Sunglasses, SVU badge"},"02-17":{"n":"Michael Jordan","h":"Tongue out, dunking"},"02-18":{"n":"John Travolta","h":"Disco point, white suit"},"02-19":{"n":"Smokey Robinson","h":"Slick suit, smooth mic"},"02-20":{"n":"Kurt Cobain","h":"Flannel, ratty blond hair, guitar"},"02-21":{"n":"Jennifer Love Hewitt","h":"\"I know what you did\""},"02-22":{"n":"George Washington","h":"Wig, cherry tree, axe"},"02-23":{"n":"Dakota Fanning","h":"Child star, wide eyes"},"02-24":{"n":"Steve Jobs","h":"Black turtleneck, jeans, iPhone"},"02-25":{"n":"George Harrison","h":"Beatle, sitar, mop top"},"02-26":{"n":"Johnny Cash","h":"Black coat, \"I shot a man in Reno\""},"02-27":{"n":"Elizabeth Taylor","h":"Violet eyes, Cleopatra eyeliner"},"02-28":{"n":"John Turturro","h":"The Big Lebowski's Jesus"},"02-29":{"n":"Ja Rule","h":"Gravelly rapper","note":"Rare leap-day pick. Swap candidates: Tony Robbins, Dinah Shore."},"03-01":{"n":"Justin Bieber","h":"Swoopy hair, baby face"},"03-02":{"n":"Dr. Seuss","h":"Cat in the Hat, striped tall hat"},"03-03":{"n":"Jessica Biel","h":"Brunette, action star, Justin Timberlake's wife"},"03-04":{"n":"Catherine O'Hara","h":"Schitt's Creek's Moira Rose, Home Alone mom"},"03-05":{"n":"Eva Mendes","h":"Sultry brunette, Hitch"},"03-06":{"n":"Shaquille O'Neal","h":"Massive, Lakers jersey, dunking"},"03-07":{"n":"Bryan Cranston","h":"Bald, goatee, Heisenberg hat"},"03-08":{"n":"Freddie Prinze Jr.","h":"She's All That"},"03-09":{"n":"Bobby Fischer","h":"Chess board, intense glare"},"03-10":{"n":"Chuck Norris","h":"Beard, roundhouse kick"},"03-11":{"n":"Terrence Howard","h":"Empire, soft-spoken intensity"},"03-12":{"n":"Liza Minnelli","h":"Cabaret, big eyelashes, bowler hat"},"03-13":{"n":"William H. Macy","h":"Fargo, mustachioed mild face"},"03-14":{"n":"Albert Einstein","h":"Wild white hair, tongue out"},"03-15":{"n":"Eva Longoria","h":"Desperate Housewives"},"03-16":{"n":"Alan Tudyk","h":"Voice actor, character roles"},"03-17":{"n":"Kurt Russell","h":"Snake Plissken eyepatch"},"03-18":{"n":"Queen Latifah","h":"Rapper-actress, regal"},"03-19":{"n":"Bruce Willis","h":"Bald, undershirt, Die Hard"},"03-20":{"n":"Spike Lee","h":"Glasses, Knicks gear, director's chair"},"03-21":{"n":"Matthew Broderick","h":"Ferris Bueller smirk"},"03-22":{"n":"William Shatner","h":"Captain Kirk pose"},"03-23":{"n":"Damon Albarn","h":"Blur / Gorillaz, British alt rock"},"03-24":{"n":"Steve McQueen","h":"Leather jacket, motorcycle"},"03-25":{"n":"Aretha Franklin","h":"Fur coat, \"R-E-S-P-E-C-T\""},"03-26":{"n":"Leonard Nimoy","h":"Spock, pointy ears, Vulcan salute"},"03-27":{"n":"Mariah Carey","h":"Diva pose, high note"},"03-28":{"n":"Lady Gaga","h":"Meat dress, wild outfits"},"03-29":{"n":"Eric Idle","h":"Monty Python, \"always look on the bright side\""},"03-30":{"n":"Vincent van Gogh","h":"Bandaged ear, sunflowers, wild beard"},"03-31":{"n":"Christopher Walken","h":"Wide-eyed, \"more cowbell\""},"04-01":{"n":"Susan Boyle","h":"Frumpy Britain's Got Talent singer with surprise voice"},"04-02":{"n":"Marvin Gaye","h":"Knit cap, mic, soul singer"},"04-03":{"n":"Eddie Murphy","h":"Beverly Hills Cop laugh"},"04-04":{"n":"Robert Downey Jr.","h":"Iron Man goatee"},"04-05":{"n":"Pharrell Williams","h":"Giant Vivienne Westwood hat, \"Happy\""},"04-06":{"n":"Paul Rudd","h":"Ageless face, Ant-Man"},"04-07":{"n":"Jackie Chan","h":"Martial arts, ladder fight scenes"},"04-08":{"n":"Robin Wright","h":"Princess Bride, House of Cards"},"04-09":{"n":"Kristen Stewart","h":"Pale, awkward Twilight stare"},"04-10":{"n":"Steven Seagal","h":"Ponytail, squinty action hero"},"04-11":{"n":"Jeremy Clarkson","h":"Top Gear, denim and cars"},"04-12":{"n":"David Letterman","h":"Gap-toothed, late-night desk"},"04-13":{"n":"Thomas Jefferson","h":"Red hair, quill, Monticello"},"04-14":{"n":"Sarah Michelle Gellar","h":"Buffy with a stake"},"04-15":{"n":"Emma Watson","h":"Hermione with a wand"},"04-16":{"n":"Charlie Chaplin","h":"Bowler hat, mustache, cane"},"04-17":{"n":"Jennifer Garner","h":"Alias, dimples"},"04-18":{"n":"Conan O'Brien","h":"Tall, pompadour, lanky"},"04-19":{"n":"Kate Hudson","h":"Blonde, Almost Famous"},"04-20":{"n":"","h":"","open":true,"alt":["Adolf Hitler","Andy Serkis (Gollum)","Carmen Electra","Ryan O'Neal","Joey Lawrence"]},"04-21":{"n":"Queen Elizabeth II","h":"Crown, corgis, handbag"},"04-22":{"n":"Jack Nicholson","h":"Eyebrows, Joker grin, \"Heeere's Johnny\""},"04-23":{"n":"William Shakespeare","h":"Bald-on-top, ruffled collar, quill"},"04-24":{"n":"Barbra Streisand","h":"Long nails, big nose, belting"},"04-25":{"n":"Al Pacino","h":"\"Say hello to my little friend\""},"04-26":{"n":"Channing Tatum","h":"Abs, Magic Mike"},"04-27":{"n":"Ulysses S. Grant","h":"Civil War general, beard, cigar"},"04-28":{"n":"Jay Leno","h":"Chin, Tonight Show desk"},"04-29":{"n":"Jerry Seinfeld","h":"Standup mic, \"what's the deal with...\""},"04-30":{"n":"Willie Nelson","h":"Long braids, bandana, guitar Trigger","note":"Willie celebrates both Apr 29 and Apr 30."}};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DIM = [31,29,31,30,31,30,31,31,30,31,30,31];
+const PEG_HINT = ['New Year ball drop','Valentine heart','Shamrock','Easter egg','Maypole','Graduation cap','Fireworks','Beach umbrella','School bus','Jack-o\'-lantern','Turkey','Christmas tree'];
+const KEY = 'birthday-stars-v1';
+const $ = s => document.querySelector(s);
+const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : String(x)); return e; };
+const key = (m, d) => String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+const mOf = k => +k.slice(0, 2) - 1, dOf = k => +k.slice(3);
+const label = k => MON[mOf(k)] + ' ' + dOf(k);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let S = { edits: {}, stats: {}, people: [], pegs: Array(12).fill('') };
+try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') S = Object.assign(S, o); } } catch (e) {}
+if (!Array.isArray(S.pegs) || S.pegs.length !== 12) S.pegs = Array(12).fill('');
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const entry = k => { if (k in S.edits) { const ed = S.edits[k]; if (!ed) return null; const b = BASE[k] || {}; return Object.assign({}, ed, { open: false, note: b.n === ed.n ? b.note : undefined }); } return BASE[k] || null; };
+const filled = k => { const e = entry(k); return !!(e && e.n); };
+const allKeys = () => { const out = []; for (let m = 0; m < 12; m++) for (let d = 1; d <= DIM[m]; d++) out.push(key(m, d)); return out; };
+const ALL = allKeys();
+const filledKeys = () => ALL.filter(filled);
+const status = k => { const s = S.stats[k]; if (!s || !s.n) return 'new'; if (s.last === 'miss') return 'miss'; if (s.st >= 3 && (s.ms || 0) < 6000) return 'strong'; return 'shaky'; };
+const rec = (k, ok, ms) => { const s = S.stats[k] || (S.stats[k] = { n: 0, ok: 0, miss: 0, st: 0 }); s.n++; ok ? s.ok++ : s.miss++; s.st = ok ? s.st + 1 : 0; s.last = ok ? 'ok' : 'miss'; s.t = Date.now(); if (ms) s.ms = s.ms ? Math.round(s.ms * .6 + Math.min(ms, 20000) * .4) : Math.min(ms, 20000); save(); };
+const weight = k => { const s = S.stats[k]; if (!s || !s.n) return 4; let w = s.st === 0 ? 6 : 1 / s.st; if ((s.ms || 0) > 6000) w += 1.5; const days = (Date.now() - (s.t || 0)) / 864e5; return w + Math.min(days, 14) / 7; };
+
+/* ---------- star drawing ---------- */
+const star = (cx, cy, R, r) => { const p = []; for (let i = 0; i < 10; i++) { const a = (-90 + i * 36) * Math.PI / 180, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); };
+$('#starPoly').setAttribute('points', star(200, 188, 172, 70));
+$('#starShadow').setAttribute('points', star(200, 188, 172, 70));
+$('#starInner').setAttribute('points', star(200, 188, 156, 63));
+const fit = el => { el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize) || 30; let guard = 0; while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && f > 13 && guard++ < 40) { f -= 1; el.style.fontSize = f + 'px'; } };
+const setStar = (txt, big, medal) => {
+  const st = $('#starTxt'); st.className = big ? 'big' : ''; st.textContent = txt; fit(st);
+  const md = $('#medal'); md.replaceChildren(); if (medal) { if (medal.length === 2) { md.append(h('span', {}, medal[0]), h('span', {}, medal[1])); } else md.append(h('span', { style: 'font-size:26px' }, medal[0])); }
+  const t = $('#tile'); t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+};
+const setHook = (e, show) => { const el = $('#hook'); el.replaceChildren(); if (show && e) { el.append(e.h || ''); if (e.note) el.append(h('span', { class: 'note' }, e.note)); } };
+
+/* ---------- today ---------- */
+{ const now = new Date(), k = key(now.getMonth(), now.getDate()), e = entry(k);
+  $('#today').append('Today, ' + label(k) + ': ', e && e.n ? h('b', {}, e.n) : 'no star yet'); }
+
+/* ---------- training ---------- */
+let mode = 'flash', T = null, timer = 0;
+const scopeSel = $('#scope');
+const buildScope = () => {
+  const cur = scopeSel.value || 'all', fk = filledKeys();
+  scopeSel.replaceChildren(h('option', { value: 'all' }, 'All dates (' + fk.length + ')'));
+  const weak = fk.filter(k => ['miss', 'shaky'].includes(status(k)));
+  scopeSel.append(h('option', { value: 'weak' }, 'Weak spots (' + weak.length + ')'));
+  MONTH.forEach((m, i) => { const n = fk.filter(k => mOf(k) === i).length; if (n) scopeSel.append(h('option', { value: 'm' + i }, m + ' (' + n + ')')); });
+  scopeSel.value = [...scopeSel.options].some(o => o.value === cur) ? cur : 'all';
+};
+const pool = () => { const fk = filledKeys(), v = scopeSel.value; if (v === 'weak') return fk.filter(k => ['miss', 'shaky'].includes(status(k))); if (v[0] === 'm') return fk.filter(k => mOf(k) === +v.slice(1)); return fk; };
+const draw = (keys, n) => { const bag = keys.slice(), out = []; while (out.length < n && bag.length) { const ws = bag.map(weight), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0; while (r > ws[i] && i < ws.length - 1) { r -= ws[i]; i++; } out.push(bag.splice(i, 1)[0]); } return out; };
+const startSession = (keys) => {
+  clearTimeout(timer);
+  const p = keys || pool(), lv = $('#len').value, n = lv === 'all' ? p.length : Math.min(+lv, p.length);
+  const q = keys ? shuffle(keys.slice()) : draw(p, n);
+  T = { q, i: 0, right: 0, misses: [], requeued: {}, modes: q.map(() => mode === 'mix' ? ['flash', 'pick', 'day'][Math.floor(Math.random() * 3)] : mode) };
+  showCard();
+};
+const answersEl = $('#answers');
+const progress = () => [h('div', { class: 'prog' }, h('span', {}, 'Card ' + (T.i + 1) + ' of ' + T.q.length), h('span', {}, T.right + ' right')), h('div', { class: 'bar' }, h('i', { style: 'width:' + (T.i / T.q.length * 100) + '%' }))];
+const next = (k, ok, ms) => {
+  rec(k, ok, ms);
+  if (ok) T.right++;
+  else { if (!T.misses.includes(k)) T.misses.push(k); if (!T.requeued[k]) { T.requeued[k] = 1; const at = Math.min(T.i + 4, T.q.length); T.q.splice(at, 0, k); T.modes.splice(at, 0, 'flash'); } }
+};
+const advance = () => { clearTimeout(timer); T.i++; showCard(); };
+const showCard = () => {
+  answersEl.replaceChildren();
+  if (!T || !T.q.length) { setStar('No stars here yet', false, ['?']); setHook(null); answersEl.append(h('p', {}, 'Nothing to drill in this set. Pick another set above, or fill dates in Calendar.')); return; }
+  if (T.i >= T.q.length) return summary();
+  const k = T.q[T.i], e = entry(k), m = T.modes[T.i], t0 = Date.now();
+  answersEl.append(...progress());
+  if (m === 'flash') {
+    setStar(MON[mOf(k)] + ' ' + dOf(k), true, ['?']); setHook(null);
+    let ms = 0;
+    const reveal = () => { ms = Date.now() - t0; setStar(e.n, false, [MON[mOf(k)], dOf(k)]); setHook(e, true); act.replaceChildren(h('div', { class: 'row' },
+      h('button', { class: 'btn bad', id: 'bMiss', onclick: () => { next(k, false, ms); advance(); } }, 'Missed'),
+      h('button', { class: 'btn good', id: 'bGot', onclick: () => { next(k, true, ms); advance(); } }, 'Got it'))); };
+    const act = h('div', {}, h('p', { class: 'muted' }, 'Who has a star on this date? Picture them, then check.'), h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: reveal }, 'Show the star'));
+    answersEl.append(act);
+  } else if (m === 'pick') {
+    setStar(MON[mOf(k)] + ' ' + dOf(k), true, ['?']); setHook(null);
+    const fk = filledKeys().filter(x => x !== k && entry(x).n !== e.n);
+    let others = shuffle(fk.filter(x => mOf(x) === mOf(k))); if (others.length < 3) others = others.concat(shuffle(fk.filter(x => mOf(x) !== mOf(k))));
+    const opts = shuffle([k, ...others.slice(0, 3)]);
+    const box = h('div', { class: 'choices' });
+    const done = (btn, ok) => { const ms = Date.now() - t0; [...box.children].forEach(b => { b.disabled = true; if (b.dataset.k === k) b.classList.add('right'); }); if (!ok) btn.classList.add('wrong');
+      setStar(e.n, false, [MON[mOf(k)], dOf(k)]); setHook(e, true); next(k, ok, ms);
+      answersEl.append(h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
+      if (ok) timer = setTimeout(advance, 1100); };
+    opts.forEach(x => { const b = h('button', { class: 'btn', 'data-k': x }, entry(x).n); b.onclick = () => done(b, x === k); box.append(b); });
+    answersEl.append(h('p', { class: 'muted' }, 'Whose star is it?'), box);
+  } else {
+    setStar(e.n, false, ['?']); setHook(null);
+    let pm = -1;
+    const mBox = h('div', { class: 'months' }), dBox = h('div', { class: 'days' });
+    const hint = h('button', { class: 'btn', style: 'margin-top:10px', onclick: () => { setHook(e, true); hint.remove(); } }, 'Show the hook');
+    const finish = (d) => { const ms = Date.now() - t0, ok = pm === mOf(k) && d === dOf(k);
+      [...mBox.children, ...dBox.children].forEach(b => b.disabled = true);
+      setStar(e.n, false, [MON[mOf(k)], dOf(k)]); setHook(e, true); next(k, ok, ms);
+      answersEl.append(h('p', { class: ok ? '' : 'muted', id: 'dayRes' }, ok ? 'Right: ' + label(k) + '.' : 'You picked ' + MON[pm] + ' ' + d + '. It is ' + label(k) + '.'),
+        h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
+      if (ok) timer = setTimeout(advance, 1100); };
+    const days = () => { dBox.replaceChildren(); for (let d = 1; d <= DIM[pm]; d++) dBox.append(h('button', { class: 'btn', 'data-d': d, onclick: () => finish(d) }, d)); };
+    MON.forEach((mn, i) => mBox.append(h('button', { class: 'btn', 'data-m': i, onclick: ev => { pm = i; [...mBox.children].forEach(b => b.classList.toggle('sel', +b.dataset.m === i)); days(); } }, mn)));
+    answersEl.append(h('p', { class: 'muted' }, 'When is this star\'s day? Pick the month, then the day.'), mBox, dBox, hint);
+  }
+};
+const summary = () => {
+  setStar(T.right + ' of ' + T.q.length, true, ['★']); setHook(null);
+  const items = T.misses.map(k => { const e = entry(k); return h('li', {}, h('b', {}, label(k) + ': ' + e.n), h('div', { class: 'muted' }, e.h || '')); });
+  answersEl.replaceChildren(h('h2', {}, 'Session done'),
+    h('p', {}, T.misses.length ? 'These tripped you up:' : 'Clean run. Every star landed.'),
+    items.length ? h('ul', { class: 'misses' }, items) : null,
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn main', id: 'bAgain', onclick: () => startSession() }, 'New session'),
+      T.misses.length ? h('button', { class: 'btn', id: 'bDrill', onclick: () => { const m = T.misses.slice(); startSession(m); } }, 'Drill the misses') : null));
+  buildScope();
+};
+$('#modes').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; mode = b.dataset.m; [...$('#modes').children].forEach(x => x.setAttribute('aria-pressed', x === b)); startSession(); });
+scopeSel.addEventListener('change', () => startSession());
+$('#len').addEventListener('change', () => startSession());
+
+/* ---------- calendar ---------- */
+let calM = (() => { const m = new Date().getMonth(); return filledKeys().some(k => mOf(k) === m) ? m : 0; })(), calK = null;
+const renderTabs = () => { const box = $('#mtabs'); box.replaceChildren(); MON.forEach((mn, i) => { const n = ALL.filter(k => mOf(k) === i && filled(k)).length; box.append(h('button', { class: 'btn' + (i === calM ? ' sel' : ''), onclick: () => { calM = i; calK = null; renderCal(); } }, mn + ' ' + n + '/' + DIM[i])); }); };
+const renderCal = () => {
+  renderTabs();
+  const keys = ALL.filter(k => mOf(k) === calM), cnt = { strong: 0, shaky: 0, miss: 0, new: 0, empty: 0 };
+  const grid = $('#cal'); grid.replaceChildren();
+  keys.forEach(k => { const e = entry(k), f = filled(k), st = f ? status(k) : 'empty'; cnt[st]++;
+    const c = h('button', { class: 'cell ' + (f ? 's-' + st : 'empty') + (e && e.open && !f ? ' open' : '') + (k === calK ? ' on' : ''), 'data-k': k, 'aria-label': label(k) + (f ? ', ' + e.n : ', empty') },
+      h('span', { class: 'd' }, dOf(k)), h('span', { class: 'n' }, f ? e.n : (e && e.open ? 'Open pick' : '')));
+    c.onclick = () => { calK = k; renderCal(); if (innerWidth < 820) $('#editor').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
+    grid.append(c); });
+  const L = $('#legend'); L.replaceChildren(
+    h('span', {}, h('i', { style: 'background:var(--ok)' }), 'Strong ' + cnt.strong), h('span', {}, h('i', { style: 'background:var(--warn)' }), 'Shaky ' + cnt.shaky),
+    h('span', {}, h('i', { style: 'background:var(--bad)' }), 'Missed last time ' + cnt.miss), h('span', {}, h('i', { style: 'background:#6d6873' }), 'Not drilled ' + cnt.new),
+    h('span', {}, h('i', { style: 'border:1px dashed var(--dim)' }), 'Empty ' + cnt.empty));
+  renderEditor();
+};
+const renderEditor = () => {
+  const ed = $('#editor'); ed.replaceChildren();
+  if (!calK) { const empty = ALL.filter(k => mOf(k) === calM && !filled(k)).length;
+    ed.append(h('h2', {}, MONTH[calM]), h('p', {}, empty ? empty + ' dates still need a star. Tap any date to fill it or change it.' : 'Every date has a star. Tap one to see its hook or change it.'),
+      h('p', { class: 'muted' }, 'Pick faces you can see in two seconds, doing something. A B-lister you can picture beats an A-lister who is only a name.')); return; }
+  const k = calK, e = entry(k), base = BASE[k], s = S.stats[k];
+  const nI = h('input', { type: 'text', id: 'eName', value: e && e.n ? e.n : '', placeholder: 'Celebrity', maxlength: 60 });
+  const hI = h('input', { type: 'text', id: 'eHook', value: e && e.h ? e.h : '', placeholder: 'Image hook, what they are doing', maxlength: 120 });
+  ed.append(h('h2', {}, label(k)), h('label', { for: 'eName' }, 'Star'), nI, h('label', { for: 'eHook' }, 'Image hook'), hI);
+  if (e && e.note) ed.append(h('p', { class: 'muted' }, e.note));
+  if (base && base.alt && !filled(k)) ed.append(h('p', { class: 'muted', style: 'margin:12px 0 0' }, 'Still open. Candidates from your list:'), h('div', { class: 'chips' }, base.alt.map(a => h('button', { class: 'btn', onclick: () => { nI.value = a; nI.focus(); } }, a))));
+  const msg = h('p', { class: 'muted', id: 'eMsg' });
+  const acts = h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'eSave', onclick: () => {
+    const n = nI.value.trim(), hk = hI.value.trim();
+    if (!n) { msg.textContent = 'Type a name first, or use Clear.'; return; }
+    if (base && base.n === n && (base.h || '') === hk) delete S.edits[k]; else S.edits[k] = { n, h: hk };
+    if (S.stats[k] && (!base || base.n !== n)) delete S.stats[k];
+    save(); buildScope(); renderCal(); $('#eMsg') && ($('#eMsg').textContent = 'Saved.'); } }, 'Save'));
+  if (filled(k)) acts.append(h('button', { class: 'btn', id: 'eClear', onclick: () => { if (base) S.edits[k] = null; else delete S.edits[k]; delete S.stats[k]; save(); buildScope(); renderCal(); } }, 'Clear'));
+  if (base && base.n && k in S.edits) acts.append(h('button', { class: 'btn', onclick: () => { delete S.edits[k]; save(); buildScope(); renderCal(); } }, 'Restore ' + base.n));
+  ed.append(acts, msg);
+  if (s && s.n) ed.append(h('p', { class: 'muted' }, 'Drilled ' + s.n + ' times, ' + s.ok + ' right. ' + (s.ms ? 'Usual time ' + (s.ms / 1000).toFixed(1) + ' s.' : '')));
+};
+
+/* ---------- people ---------- */
+const pm = $('#pmon'), pd = $('#pday');
+MON.forEach((m, i) => pm.append(h('option', { value: i }, m)));
+const fillDays = () => { const v = pd.value; pd.replaceChildren(); for (let d = 1; d <= DIM[+pm.value]; d++) pd.append(h('option', { value: d }, d)); if (v && +v <= DIM[+pm.value]) pd.value = v; };
+pm.addEventListener('change', fillDays); fillDays();
+const daysUntil = (m, d) => { const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let b = new Date(t.getFullYear(), m, d); if (m === 1 && d === 29 && b.getMonth() !== 1) b = new Date(t.getFullYear(), 2, 1); if (b < t) b = new Date(t.getFullYear() + 1, m, d); return Math.round((b - t) / 864e5); };
+const imgLine = p => { const k = key(p.m, p.d), e = entry(k), peg = S.pegs[p.m] || (MONTH[p.m] + ' peg');
+  return e && e.n ? p.name + ' + ' + peg + ' + ' + e.n + (e.h ? ' (' + e.h + ')' : '') + '. Fuse them into one absurd scene.' : 'No star for ' + label(k) + ' yet. Fill it in Calendar.'; };
+const renderPeople = () => {
+  const L = $('#plist'); L.replaceChildren();
+  if (!S.people.length) L.append(h('li', {}, h('span', { class: 'muted', style: 'grid-column:1/-1' }, 'No one yet. Add a friend above and you get their star and the scene to picture.')));
+  S.people.slice().sort((a, b) => daysUntil(a.m, a.d) - daysUntil(b.m, b.d)).forEach(p => { const e = entry(key(p.m, p.d)), du = daysUntil(p.m, p.d);
+    L.append(h('li', {}, h('div', {}, h('div', { class: 'who' }, p.name), h('div', { class: 'when' }, MON[p.m] + ' ' + p.d + (e && e.n ? ' · ' + e.n : ''))),
+      h('button', { class: 'x', 'aria-label': 'Remove ' + p.name, onclick: () => { S.people = S.people.filter(x => x !== p); save(); renderPeople(); } }, 'Remove'),
+      h('div', { class: 'img' }, (du === 0 ? 'Today! ' : du <= 14 ? 'In ' + du + ' day' + (du === 1 ? '' : 's') + '. ' : '') + imgLine(p)))); });
+  renderPQuiz();
+};
+$('#pform').addEventListener('submit', ev => { ev.preventDefault(); const n = $('#pname').value.trim(); if (!n) { $('#pname').focus(); return; }
+  S.people.push({ name: n, m: +pm.value, d: +pd.value }); save(); $('#pname').value = ''; renderPeople(); });
+let PQ = null;
+const renderPQuiz = () => {
+  const box = $('#pquiz'); box.replaceChildren(h('h2', {}, 'Quiz your people'));
+  if (S.people.length < 1) { box.append(h('p', { class: 'muted' }, 'Add a few people and you can drill name to birthday here.')); return; }
+  if (!PQ || PQ.i >= PQ.q.length) { if (PQ && PQ.i >= PQ.q.length) box.append(h('p', {}, PQ.right + ' of ' + PQ.q.length + ' right.'));
+    box.append(h('button', { class: 'btn main', id: 'pqStart', onclick: () => { PQ = { q: shuffle(S.people.slice()), i: 0, right: 0 }; renderPQuiz(); } }, PQ ? 'Go again' : 'Start')); return; }
+  const p = PQ.q[PQ.i];
+  box.append(h('p', { class: 'muted' }, (PQ.i + 1) + ' of ' + PQ.q.length), h('p', { style: 'font:600 28px/1.1 Oswald,Impact,sans-serif;margin:4px 0 12px' }, p.name));
+  const out = h('div', {});
+  out.append(h('button', { class: 'btn main', id: 'pqShow', onclick: () => { out.replaceChildren(h('p', { class: 'when', style: 'font:600 22px Oswald,Impact,sans-serif;color:var(--brass)' }, label(key(p.m, p.d))), h('p', { class: 'muted' }, imgLine(p)),
+    h('div', { class: 'row' }, h('button', { class: 'btn bad', onclick: () => { PQ.i++; renderPQuiz(); } }, 'Missed'), h('button', { class: 'btn good', id: 'pqGot', onclick: () => { PQ.right++; PQ.i++; renderPQuiz(); } }, 'Got it'))); } }, 'Show birthday'));
+  box.append(out);
+};
+
+/* ---------- more ---------- */
+const renderMore = () => {
+  const P = $('#pegs'); P.replaceChildren();
+  MONTH.forEach((m, i) => { const inp = h('input', { type: 'text', id: 'peg' + i, value: S.pegs[i] || '', placeholder: PEG_HINT[i], maxlength: 60 });
+    inp.addEventListener('change', () => { S.pegs[i] = inp.value.trim(); save(); exportText(); });
+    P.append(h('div', {}, h('label', { for: 'peg' + i }, m), inp)); });
+  const fk = filledKeys(), cnt = { strong: 0, shaky: 0, miss: 0, new: 0 }; fk.forEach(k => cnt[status(k)]++);
+  const open = ALL.filter(k => BASE[k] && BASE[k].open && !filled(k)).map(label);
+  $('#stats').replaceChildren(h('p', { style: 'margin:0 0 6px' }, h('b', {}, fk.length + ' of 366'), ' dates have a star.'),
+    h('p', { class: 'muted', style: 'margin:0' }, 'Strong ' + cnt.strong + ', shaky ' + cnt.shaky + ', missed last time ' + cnt.miss + ', not drilled ' + cnt.new + '.' + (open.length ? ' Still open: ' + open.join(', ') + '.' : '')));
+  renderReset(); exportText();
+};
+const renderReset = (ask) => { const A = $('#resetActs'); A.replaceChildren();
+  if (!ask) A.append(h('button', { class: 'btn', id: 'rst', onclick: () => renderReset(true) }, 'Reset drill progress'));
+  else A.append(h('span', { class: 'muted', style: 'align-self:center' }, 'Wipe all scores? Stars and people stay.'), h('button', { class: 'btn bad', id: 'rstYes', onclick: () => { S.stats = {}; save(); buildScope(); renderMore(); } }, 'Yes, reset'), h('button', { class: 'btn', onclick: () => renderReset() }, 'Cancel')); };
+const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 1, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, pegs: S.pegs, stats: S.stats }); };
+$('#copyExp').addEventListener('click', () => { const t = $('#exp'); const ok = () => { $('#copyExp').textContent = 'Copied'; setTimeout(() => $('#copyExp').textContent = 'Copy backup', 1500); };
+  try { navigator.clipboard.writeText(t.value).then(ok, () => { t.select(); }); } catch (e) { t.select(); } });
+$('#loadImp').addEventListener('click', () => {
+  const msg = $('#impMsg'); let o; try { o = JSON.parse($('#imp').value); } catch (e) { msg.textContent = 'That text is not a backup from this app.'; return; }
+  if (!o || o.app !== 'birthday-stars' || typeof o.edits !== 'object' || !Array.isArray(o.people)) { msg.textContent = 'That text is not a backup from this app.'; return; }
+  const A = $('#impActs'); A.replaceChildren(h('span', { class: 'muted', style: 'align-self:center' }, 'Replace everything here with this backup?'),
+    h('button', { class: 'btn main', id: 'impYes', onclick: () => {
+      const clean = v => typeof v === 'string' ? v.slice(0, 120) : '';
+      S.edits = {}; for (const [k, v] of Object.entries(o.edits || {})) if (ALL.includes(k)) S.edits[k] = v ? { n: clean(v.n), h: clean(v.h) } : null;
+      S.people = (o.people || []).filter(p => p && Number.isInteger(p.m) && p.m >= 0 && p.m < 12 && Number.isInteger(p.d) && p.d >= 1 && p.d <= DIM[p.m]).map(p => ({ name: clean(p.name), m: p.m, d: p.d }));
+      S.pegs = Array.isArray(o.pegs) && o.pegs.length === 12 ? o.pegs.map(clean) : Array(12).fill('');
+      S.stats = o.stats && typeof o.stats === 'object' ? o.stats : {};
+      save(); $('#imp').value = ''; msg.textContent = 'Backup loaded.'; restoreImp(); buildScope(); renderMore(); startSession(); } }, 'Yes, load it'),
+    h('button', { class: 'btn', onclick: () => { restoreImp(); msg.textContent = ''; } }, 'Cancel'));
+});
+const loadBtn = $('#loadImp');
+const restoreImp = () => $('#impActs').replaceChildren(loadBtn);
+
+/* ---------- nav ---------- */
+const views = { train: '#v-train', cal: '#v-cal', people: '#v-people', more: '#v-more' };
+const go = v => { Object.entries(views).forEach(([k, s]) => $(s).hidden = k !== v); [...$('#nav').children].forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.v === v && b.setAttribute('aria-current', 'page')));
+  if (v === 'cal') renderCal(); if (v === 'people') renderPeople(); if (v === 'more') renderMore(); if (v === 'train') { buildScope(); if (T && T.i >= T.q.length) startSession(); }
+  window.scrollTo(0, 0); };
+$('#nav').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) go(b.dataset.v); });
+
+buildScope(); startSession();
+addEventListener('resize', () => fit($('#starTxt')));
+if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>

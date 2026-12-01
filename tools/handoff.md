@@ -1,0 +1,206 @@
+# Celebrity Birthday Peg System — Handoff
+
+Dec 1, 2026 · @Brian Engelmann
+
+## The system
+
+The system has two components combined per birthday:
+
+**Month peg** — one fixed image per month (12 total). Holiday-based pegs usually stick better than rhyming pegs because they're already vivid. Final set to be chosen later.
+
+**Date peg** — a specific celebrity for each day of the year (365 total). Each date becomes "the celebrity born that day," and a friend's birthday becomes "shares a birthday with \[celebrity\]." The celebrity's face and persona do the heavy lifting; no abstract Major System date image needed.
+
+This replaces the traditional Major System approach for dates, trading mathematical elegance for pre-built mental anchors.
+
+## How to encode a birthday
+
+For any birthday: **person + month peg + celebrity peg**, fused into one absurd image.
+
+**Example** — friend Sarah, born March 14:
+
+- Month peg for March (e.g. tree / shamrock — TBD)
+- March 14 celebrity = Einstein
+- Image: Sarah standing in front of a shamrock-shaped tree, where Einstein (wild white hair, tongue out) hangs from a branch, scribbling E=mc² on the trunk
+
+The person being memorized anchors the image. The month and date pegs are a fixed vocabulary — you never invent new symbols, you just recombine the ones you've locked in.
+
+## Progress
+
+- **Months (12 pegs):** not yet chosen — deferred until celebrity list is complete
+- **Dates (365 celebrities):** January, February, March fully locked. April locked through April 30 with one open decision (April 20, see below). May through December not yet drafted.
+- **Approach:** Claude generates a candidate per date; Brian reviews, keeps or asks for alternatives, locks in a final pick.
+
+## January (locked)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Jan 1 | Verne Troyer | Mini-Me, small memorable face |
+| Jan 2 | Cuba Gooding Jr. | "Show me the money!" |
+| Jan 3 | Mel Gibson | Mad Max / Braveheart paint |
+| Jan 4 | Michael Stipe (R.E.M.) | Bald, intense |
+| Jan 5 | Bradley Cooper | Blue eyes, scruff |
+| Jan 6 | Rowan Atkinson (Mr. Bean) | Rubber-faced grimace |
+| Jan 7 | Nicolas Cage | Wild-eyed, unmistakable |
+| Jan 8 | Elvis Presley | Pompadour, jumpsuit |
+| Jan 9 | Richard Nixon | Jowls, "I am not a crook" |
+| Jan 10 | Rod Stewart | Spiky blond hair, raspy |
+| Jan 11 | Mary J. Blige | Sunglasses, blonde |
+| Jan 12 | Jeff Bezos | Bald, rocket |
+| Jan 13 | Orlando Bloom | Legolas with a bow |
+| Jan 14 | LL Cool J | Biceps, Kangol hat |
+| Jan 15 | Martin Luther King Jr. | Podium, "I have a dream" |
+| Jan 16 | Kate Moss | Waif model |
+| Jan 17 | Muhammad Ali | Gloves up, "float like a butterfly" |
+| Jan 18 | Kevin Costner | Dances with Wolves |
+| Jan 19 | Dolly Parton | Big blonde hair, rhinestones |
+| Jan 20 | Buzz Aldrin | Astronaut on the moon |
+| Jan 21 | Geena Davis | Thelma & Louise |
+| Jan 22 | Steve Perry (Journey) | Mullet, mic |
+| Jan 23 | Tiffani Thiessen | Saved by the Bell |
+| Jan 24 | Neil Diamond | Sparkly shirt, "Sweet Caroline" |
+| Jan 25 | Alicia Keys | Piano, braids |
+| Jan 26 | Wayne Gretzky | Hockey jersey #99 |
+| Jan 27 | Mozart | Powdered wig at piano |
+| Jan 28 | Elijah Wood (Frodo) | Big blue eyes, hairy feet |
+| Jan 29 | Oprah Winfrey | "You get a car!" |
+| Jan 30 | Christian Bale | Batman cowl |
+| Jan 31 | Justin Timberlake | Ramen-noodle frosted tips |
+
+## February (locked)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Feb 1 | Harry Styles | Long hair, pearl necklace, vests |
+| Feb 2 | Shakira | Hips, blonde curls, belly dance |
+| Feb 3 | Norman Rockwell | Painter at an easel, Americana |
+| Feb 4 | Rosa Parks | Seated on a bus, defiant |
+| Feb 5 | Cristiano Ronaldo | Soccer kick, "SIUUU" pose |
+| Feb 6 | Ronald Reagan | President, cowboy hat |
+| Feb 7 | Ashton Kutcher | Trucker hat, Punk'd grin |
+| Feb 8 | James Dean | Leather jacket, cigarette |
+| Feb 9 | Mia Farrow | Pixie cut, Rosemary's Baby |
+| Feb 10 | Laura Dern | Jurassic Park scream |
+| Feb 11 | Jennifer Aniston | "The Rachel" haircut |
+| Feb 12 | Abraham Lincoln | Stovepipe hat, beard |
+| Feb 13 | Jerry Springer | Chair-throwing talk show, "Jerry! Jerry!" |
+| Feb 14 | Simon Pegg | Shaun of the Dead |
+| Feb 15 | Chris Farley | SNL, "in a van down by the river" |
+| Feb 16 | Ice-T | Sunglasses, SVU badge |
+| Feb 17 | Michael Jordan | Tongue out, dunking |
+| Feb 18 | John Travolta | Disco point, white suit |
+| Feb 19 | Smokey Robinson | Slick suit, smooth mic |
+| Feb 20 | Kurt Cobain | Flannel, ratty blond hair, guitar |
+| Feb 21 | Jennifer Love Hewitt | "I know what you did" |
+| Feb 22 | George Washington | Wig, cherry tree, axe |
+| Feb 23 | Dakota Fanning | Child star, wide eyes |
+| Feb 24 | Steve Jobs | Black turtleneck, jeans, iPhone |
+| Feb 25 | George Harrison | Beatle, sitar, mop top |
+| Feb 26 | Johnny Cash | Black coat, "I shot a man in Reno" |
+| Feb 27 | Elizabeth Taylor | Violet eyes, Cleopatra eyeliner |
+| Feb 28 | John Turturro | The Big Lebowski's Jesus |
+| Feb 29 | Ja Rule | Gravelly rapper (rare leap-day pick — swap candidates: Tony Robbins, Dinah Shore) |
+
+## March (locked)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Mar 1 | Justin Bieber | Swoopy hair, baby face |
+| Mar 2 | Dr. Seuss | Cat in the Hat, striped tall hat |
+| Mar 3 | Jessica Biel | Brunette, action star, Bieber's wife |
+| Mar 4 | Catherine O'Hara | Schitt's Creek's Moira Rose, Home Alone mom |
+| Mar 5 | Eva Mendes | Sultry brunette, Hitch |
+| Mar 6 | Shaquille O'Neal | Massive, Lakers jersey, dunking |
+| Mar 7 | Bryan Cranston | Bald, goatee, Heisenberg hat |
+| Mar 8 | Freddie Prinze Jr. | She's All That |
+| Mar 9 | Bobby Fischer | Chess board, intense glare |
+| Mar 10 | Chuck Norris | Beard, roundhouse kick |
+| Mar 11 | Terrence Howard | Empire, soft-spoken intensity |
+| Mar 12 | Liza Minnelli | Cabaret, big eyelashes, bowler hat |
+| Mar 13 | William H. Macy | Fargo, mustachioed mild face |
+| Mar 14 | Albert Einstein | Wild white hair, tongue out |
+| Mar 15 | Eva Longoria | Desperate Housewives |
+| Mar 16 | Alan Tudyk | Voice actor, character roles |
+| Mar 17 | Kurt Russell | Snake Plissken eyepatch |
+| Mar 18 | Queen Latifah | Rapper-actress, regal |
+| Mar 19 | Bruce Willis | Bald, undershirt, Die Hard |
+| Mar 20 | Spike Lee | Glasses, Knicks gear, director's chair |
+| Mar 21 | Matthew Broderick | Ferris Bueller smirk |
+| Mar 22 | William Shatner | Captain Kirk pose |
+| Mar 23 | Damon Albarn | Blur / Gorillaz, British alt rock |
+| Mar 24 | Steve McQueen | Leather jacket, motorcycle |
+| Mar 25 | Aretha Franklin | Fur coat, "R-E-S-P-E-C-T" |
+| Mar 26 | Leonard Nimoy | Spock, pointy ears, Vulcan salute |
+| Mar 27 | Mariah Carey | Diva pose, high note |
+| Mar 28 | Lady Gaga | Meat dress, wild outfits |
+| Mar 29 | Eric Idle | Monty Python, "always look on the bright side" |
+| Mar 30 | Vincent van Gogh | Bandaged ear, sunflowers, wild beard |
+| Mar 31 | Christopher Walken | Wide-eyed, "more cowbell" |
+
+## April (through April 30, one open)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Apr 1 | Susan Boyle | Frumpy Britain's Got Talent singer with surprise voice |
+| Apr 2 | Marvin Gaye | Knit cap, mic, soul singer |
+| Apr 3 | Eddie Murphy | Beverly Hills Cop laugh |
+| Apr 4 | Robert Downey Jr. | Iron Man goatee |
+| Apr 5 | Pharrell Williams | Giant Vivienne Westwood hat, "Happy" |
+| Apr 6 | Paul Rudd | Ageless face, Ant-Man |
+| Apr 7 | Jackie Chan | Martial arts, ladder fight scenes |
+| Apr 8 | Robin Wright | Princess Bride, House of Cards |
+| Apr 9 | Kristen Stewart | Pale, awkward Twilight stare |
+| Apr 10 | Steven Seagal | Ponytail, squinty action hero |
+| Apr 11 | Jeremy Clarkson | Top Gear, denim and cars |
+| Apr 12 | David Letterman | Gap-toothed, late-night desk |
+| Apr 13 | Thomas Jefferson | Red hair, quill, Monticello |
+| Apr 14 | Sarah Michelle Gellar | Buffy with a stake |
+| Apr 15 | Emma Watson | Hermione with a wand |
+| Apr 16 | Charlie Chaplin | Bowler hat, mustache, cane |
+| Apr 17 | Jennifer Garner | Alias, dimples |
+| Apr 18 | Conan O'Brien | Tall, pompadour, lanky |
+| Apr 19 | Kate Hudson | Blonde, Almost Famous |
+| Apr 20 | **OPEN** — Hitler (historically unmistakable, toothbrush mustache) vs. Andy Serkis (Gollum / mo-cap). Brian to decide. |  |
+| Apr 21 | Queen Elizabeth II | Crown, corgis, handbag |
+| Apr 22 | Jack Nicholson | Eyebrows, Joker grin, "Heeere's Johnny" |
+| Apr 23 | William Shakespeare | Bald-on-top, ruffled collar, quill |
+| Apr 24 | Barbra Streisand | Long nails, big nose, belting |
+| Apr 25 | Al Pacino | "Say hello to my little friend" |
+| Apr 26 | Channing Tatum | Abs, Magic Mike |
+| Apr 27 | Ulysses S. Grant | Civil War general, beard, cigar |
+| Apr 28 | Jay Leno | Chin, Tonight Show desk |
+| Apr 29 | Jerry Seinfeld | Standup mic, "what's the deal with..." |
+| Apr 30 | Willie Nelson | Long braids, bandana, guitar Trigger |
+
+## Selection criteria
+
+When picking a celebrity for a given date:
+
+- **Visually distinctive** — face, signature look, or iconic role Brian can picture in 2 seconds
+- **Culturally sticky for Brian personally** — not just "famous," but famous *to him*
+- **Unambiguous** — one person per date, no flip-flopping
+- **Animated over static** — when several celebs share a date, pick the one whose image is most absurd or active (e.g. Sylvester Stallone pose beats someone known only for being attractive)
+- **Skip if not picturable** — better a B-list celeb Brian can see than an A-lister who's just a name
+
+**Coverage gaps:** some dates have no recognizable celebrity. Fallback options: fictional character, athlete, historical figure, or a Major System peg as backup. Don't force it.
+
+**Working process:** Claude proposes one celebrity per date in month-sized batches. Brian flags any he doesn't recognize or want to swap. Claude offers 4–6 alternatives for each flagged date. Brian picks. Move to next month.
+
+## Where to pick up
+
+**Immediate:**
+
+1. Resolve April 20 (Hitler vs. Andy Serkis vs. other — alternates offered: Carmen Electra, Andy Serkis as Gollum, Ryan O'Neal, Joey Lawrence)
+2. Draft May (31 dates), one celebrity per date, following the selection criteria above
+3. Continue month by month through December — roughly 8 months / \~245 dates remaining
+
+**Later:**
+
+- Lock in the 12 month pegs (holiday-based images recommended over rhyming pegs)
+- Start applying the combined system to real birthdays Brian wants to memorize (friends, family, coworkers)
+- Build a review/spaced-repetition routine to keep the 365-person list fresh
+
+**Style notes for continuing the work:**
+
+- One pick per day with a brief image hook
+- When Brian flags dates he doesn't recognize, offer 4–6 alternatives with image hooks and a recommendation
+- Be direct, concise, no filler — answer first, explain only if needed

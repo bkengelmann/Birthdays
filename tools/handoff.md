@@ -314,6 +314,41 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Aug 30 | Mary Shelley | Frankenstein's monster rising off the slab |
 | Aug 31 | Richard Gere | Pretty Woman, flowers out the limo sunroof |
 
+## September (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Sep 1 | Dr. Phil | Bald head, mustache, wagging a finger |
+| Sep 2 | Keanu Reeves | Neo bending back to dodge bullets |
+| Sep 3 | Charlie Sheen | Fists up, "Winning!" |
+| Sep 4 | Beyonce | Single Ladies hand wave |
+| Sep 5 | Freddie Mercury | Mustache, yellow jacket, half mic stand |
+| Sep 6 | Jeff Foxworthy | "You might be a redneck if..." |
+| Sep 7 | Buddy Holly | Thick black glasses, Stratocaster |
+| Sep 8 | Pink | Pink hair, flying on aerial silks |
+| Sep 9 | Adam Sandler | Happy Gilmore running slap shot swing |
+| Sep 10 | Arnold Palmer | Golf swing, holding his iced tea lemonade |
+| Sep 11 | Moby | Bald head, thick glasses, hunched over a keyboard |
+| Sep 12 | Jesse Owens | Sprinting to gold at the 1936 Olympics |
+| Sep 13 | Tyler Perry | Madea in a gray wig and housedress |
+| Sep 14 | Amy Winehouse | Towering beehive, winged eyeliner |
+| Sep 15 | Tommy Lee Jones | Men in Black, flashing the neuralyzer |
+| Sep 16 | David Copperfield | Making the Statue of Liberty vanish |
+| Sep 17 | John Ritter | Three's Company pratfall over the couch |
+| Sep 18 | James Gandolfini | Tony Soprano in a bathrobe |
+| Sep 19 | Jimmy Fallon | Cracking up behind the Tonight Show desk |
+| Sep 20 | Sophia Loren | Cat-eye makeup, Italian movie star glamour |
+| Sep 21 | Bill Murray | Ghostbusters, dripping with slime |
+| Sep 22 | Joan Jett | Black shag hair, "I Love Rock 'n' Roll" |
+| Sep 23 | Bruce Springsteen | Jeans, red cap in the back pocket |
+| Sep 24 | Jim Henson | Kermit the Frog on his hand |
+| Sep 25 | Will Smith | Fresh Prince, cap on sideways |
+| Sep 26 | Olivia Newton-John | Grease, black leather pants |
+| Sep 27 | Meat Loaf | Sweaty, scarf, "Bat Out of Hell" |
+| Sep 28 | Ed Sullivan | Stiff on stage, "a really big shew" |
+| Sep 29 | Jerry Lee Lewis | Great Balls of Fire, piano in flames |
+| Sep 30 | Fran Drescher | The Nanny's nasal laugh |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

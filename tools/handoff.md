@@ -207,6 +207,41 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | May 30 | Mel Blanc | Voice of Bugs Bunny, "What's up, Doc?" |
 | May 31 | Clint Eastwood | Squint, poncho, "Make my day" |
 
+## June (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Jun 1 | Marilyn Monroe | White dress billowing over the subway grate |
+| Jun 2 | Dana Carvey | Church Lady, "Isn't that special?" |
+| Jun 3 | Anderson Cooper | Silver hair, on location in a storm |
+| Jun 4 | Angelina Jolie | Lara Croft, twin pistols |
+| Jun 5 | Mark Wahlberg | Shirtless, Calvin Klein underwear ad |
+| Jun 6 | Robert Englund | Freddy Krueger, striped sweater, knife glove |
+| Jun 7 | Prince | Purple suit, symbol guitar, purple rain |
+| Jun 8 | Joan Rivers | Red carpet mic, "Can we talk?" |
+| Jun 9 | Johnny Depp | Jack Sparrow, dreadlocks, swaying |
+| Jun 10 | Judy Garland | Dorothy clicking ruby slippers |
+| Jun 11 | Gene Wilder | Willy Wonka, purple coat and top hat |
+| Jun 12 | George H. W. Bush | Skydiving at 90, parachute open |
+| Jun 13 | Tim Allen | Tool Time grunt, power drill |
+| Jun 14 | Donald Trump | Long red tie, "You're fired!" |
+| Jun 15 | Neil Patrick Harris | Doogie Howser doing a card trick |
+| Jun 16 | Tupac Shakur | Bandana tied in front, Thug Life |
+| Jun 17 | Venus Williams | Overhead tennis smash |
+| Jun 18 | Paul McCartney | Violin-shaped Hofner bass, thumbs up |
+| Jun 19 | Paula Abdul | Cheerleader pom-poms, dancing with a cartoon cat |
+| Jun 20 | John Goodman | Fred Flintstone, "Yabba dabba doo!" |
+| Jun 21 | Chris Pratt | Star-Lord dancing with a Walkman |
+| Jun 22 | Cyndi Lauper | Rainbow hair, "Girls Just Want to Have Fun" |
+| Jun 23 | Frances McDormand | Fargo cop in a fur hat, "Oh, ya" |
+| Jun 24 | Lionel Messi | Barcelona stripes, dribbling a soccer ball |
+| Jun 25 | George Michael | Leather jacket, stubble, "Faith" |
+| Jun 26 | Nick Offerman | Ron Swanson mustache, carving wood, plate of bacon |
+| Jun 27 | Tobey Maguire | Spider-Man, upside-down kiss |
+| Jun 28 | Kathy Bates | Misery, sledgehammer, "I'm your number one fan" |
+| Jun 29 | Gary Busey | Huge toothy grin, wild eyes |
+| Jun 30 | Mike Tyson | Face tattoo, singing "In the Air Tonight" |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

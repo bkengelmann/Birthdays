@@ -24,7 +24,7 @@ ok($('h1').textContent === 'Birthday Stars', 'title');
 ok(/^Today, \w{3} \d+: /.test($('#today').textContent), 'today line: ' + $('#today').textContent);
 ok(!$('.tile') && $('#plaque .mcell') && $('#plaque .dcell') && $('#plaque .dateside'), 'plaque has month peg, day peg and celebrity');
 ok(/Deck of cards \+ Tie/.test($('#today').textContent) || !/^Today, Dec 1:/.test($('#today').textContent), 'today line has both pegs');
-ok($('#scope').options[0].textContent === 'All dates (152)', 'scope all: ' + $('#scope').options[0].textContent);
+ok($('#scope').options[0].textContent === 'All dates (182)', 'scope all: ' + $('#scope').options[0].textContent);
 ok([...$('#scope').options].some(o => o.textContent === 'April (30)'), 'April has all 30');
 // date to scene
 ok(/Card 1 of 20/.test($('#answers').textContent) && /0 right/.test($('.prog').textContent), 'scene session of 20 with right counter');
@@ -89,6 +89,8 @@ click($('.row-d[data-k="04-30"]')); ok(/Apr 29 and Apr 30/.test($('#editor').tex
 click($$('#mtabs button')[4]); ok($$('#dlist .row-d').length === 31 && $$('#dlist .row-d .n').filter(n => n.textContent.trim()).length === 31, 'May has all 31 loaded');
 click($('.row-d[data-k="05-15"]')); ok(/Mayo jar \+ Towel \+ L\. Frank Baum/.test($('#editor').textContent), 'May 15 scene: Mayo jar + Towel + L. Frank Baum');
 click($('.row-d[data-k="05-31"]')); ok(/Clint Eastwood/.test($('#editor').textContent) && /Make my day/.test($('#eHook').value), 'May 31 Clint Eastwood with hook');
+click($$('#mtabs button')[5]); ok($$('#dlist .row-d').length === 30 && $$('#dlist .row-d .n').filter(n => n.textContent.trim()).length === 30, 'June has all 30 loaded');
+click($('.row-d[data-k="06-26"]')); ok(/Jungle gym \+ Nacho \+ Nick Offerman/.test($('#editor').textContent) && /Ron Swanson/.test($('#eHook').value), 'June 26 scene: Jungle gym + Nacho + Nick Offerman');
 click($$('#mtabs button')[4]); click($('.row-d[data-k="05-04"]')); $('#eName').value = 'Audrey Hepburn'; $('#eHook').value = 'Cigarette holder'; click($('#eSave'));
 ok(/Mayo jar \+ Arrow \+ Audrey Hepburn/.test($('#editor').textContent), 'new May date makes a scene');
 // pegs and progress

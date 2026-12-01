@@ -385,6 +385,41 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Oct 30 | Henry Winkler | The Fonz, thumbs up, "Ayyy!" |
 | Oct 31 | John Candy | Uncle Buck flipping a giant pancake |
 
+## November (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Nov 1 | Lyle Lovett | Towering pompadour, lanky with a guitar |
+| Nov 2 | David Schwimmer | Ross from Friends, "We were on a break!" |
+| Nov 3 | Charles Bronson | Craggy face, mustache, Death Wish shotgun |
+| Nov 4 | Matthew McConaughey | Shirtless on the bongos, "Alright, alright, alright" |
+| Nov 5 | Roy Rogers | Singing cowboy, Trigger rearing up |
+| Nov 6 | Sally Field | The Flying Nun, cornette wings catching the wind |
+| Nov 7 | Marie Curie | Holding a glowing vial of radium |
+| Nov 8 | Gordon Ramsay | Screaming "It's RAW!" over a plate |
+| Nov 9 | Lou Ferrigno | Green-painted Incredible Hulk, roaring, purple shorts |
+| Nov 10 | Tracy Morgan | Tracy Jordan from 30 Rock, wild eyes, yelling nonsense |
+| Nov 11 | Leonardo DiCaprio | Gatsby raising a champagne glass, fireworks |
+| Nov 12 | Ryan Gosling | Ken from Barbie, fur coat, "I'm just Ken" |
+| Nov 13 | Gerard Butler | 300, kicking a man into the pit, "This is Sparta!" |
+| Nov 14 | King Charles | Jug ears, waving stiffly from the palace balcony |
+| Nov 15 | Georgia O'Keeffe | Cow skull and giant flowers in the desert |
+| Nov 16 | Pete Davidson | Lanky, sleepy-eyed, covered in tattoos |
+| Nov 17 | Danny DeVito | Frank Reynolds crawling out of a couch |
+| Nov 18 | Owen Wilson | Broken nose, drawn-out "Wow" |
+| Nov 19 | Larry King | Suspenders, hunched over a big radio mic |
+| Nov 20 | Joe Biden | Aviators, licking an ice cream cone |
+| Nov 21 | Bjork | Swan dress, the neck wrapped around hers |
+| Nov 22 | Rodney Dangerfield | Bug eyes, tugging his tie, "No respect" |
+| Nov 23 | Miley Cyrus | Swinging naked on a wrecking ball |
+| Nov 24 | Billy Connolly | Wild gray beard, cackling Scottish comic |
+| Nov 25 | Ben Stein | Monotone roll call, "Bueller? Bueller?" |
+| Nov 26 | Tina Turner | Spiky big hair and legs, Thunderdome chain mail |
+| Nov 27 | Bruce Lee | Yellow jumpsuit, nunchucks, cheek scratches |
+| Nov 28 | Jon Stewart | Daily Show desk, mock-horror face |
+| Nov 29 | Howie Mandel | Rubber glove blown up on his bald head |
+| Nov 30 | Ben Stiller | Zoolander's Blue Steel pout |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

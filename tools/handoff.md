@@ -278,6 +278,42 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Jul 30 | Arnold Schwarzenegger | Terminator, sunglasses, "I'll be back" |
 | Jul 31 | Wesley Snipes | Blade, black trench coat, sword |
 
+## August (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Aug 1 | Jerry Garcia | Tie-dye shirt, gray beard, dancing bears |
+| Aug 2 | Kevin Smith | Silent Bob, backward cap, hockey jersey |
+| Aug 3 | Tom Brady | Holding up a fistful of Super Bowl rings |
+| Aug 4 | Barack Obama | Big grin, "Yes we can" |
+| Aug 5 | Neil Armstrong | Spacesuit, planting the flag on the moon |
+| Aug 6 | Lucille Ball | Red hair, stomping grapes in a vat |
+| Aug 7 | David Duchovny | Mulder with a flashlight, "The truth is out there" |
+| Aug 8 | Dustin Hoffman | Rain Man counting cards |
+| Aug 9 | Whitney Houston | Belting "I Will Always Love You" |
+| Aug 10 | Antonio Banderas | Zorro slashing a Z |
+| Aug 11 | Hulk Hogan | Ripping his yellow shirt, "brother!" |
+| Aug 12 | Cara Delevingne | Heavy dark eyebrows, runway strut |
+| Aug 13 | Alfred Hitchcock | Round profile, birds attacking |
+| Aug 14 | Steve Martin | White suit, arrow through his head |
+| Aug 15 | Napoleon | Bicorne hat, hand tucked in his coat |
+| Aug 16 | Madonna | Cone bra, "Vogue" pose |
+| Aug 17 | Robert De Niro | Mirror, "You talkin' to me?" |
+| Aug 18 | Patrick Swayze | Dirty Dancing lift over the lake |
+| Aug 19 | Bill Clinton | Sunglasses, playing saxophone |
+| Aug 20 | Robert Plant | Golden curls, Led Zeppelin wail |
+| Aug 21 | Kenny Rogers | The Gambler, white beard, a poker hand |
+| Aug 22 | Kristen Wiig | SNL's Target Lady at the register |
+| Aug 23 | Gene Kelly | Singin' in the Rain, swinging on a lamppost |
+| Aug 24 | Dave Chappelle | "I'm Rick James!" |
+| Aug 25 | Gene Simmons | KISS makeup, tongue out |
+| Aug 26 | Macaulay Culkin | Home Alone, hands slapped to his cheeks |
+| Aug 27 | Pee-wee Herman | Gray suit, red bow tie, "I know you are" |
+| Aug 28 | Jack Black | School of Rock, devil horns |
+| Aug 29 | Michael Jackson | Moonwalk, one white glove |
+| Aug 30 | Mary Shelley | Frankenstein's monster rising off the slab |
+| Aug 31 | Richard Gere | Pretty Woman, flowers out the limo sunroof |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

@@ -21,5 +21,5 @@ data["02-29"]["note"] = "Rare leap-day pick. Swap candidates: Tony Robbins, Dina
 data["04-30"]["note"] = "Willie celebrates both Apr 29 and Apr 30."
 assert len(data) == 31+29+31+30, len(data)
 html = (here/'template.html').read_text().replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',',':')))
-(here/'site'/'index.html').write_text(html)
+(here.parent/'index.html' if (here.parent/'manifest.webmanifest').exists() and not (here/'site').exists() else here/'site'/'index.html').write_text(html)
 print(len(data), 'dates;', sum(1 for v in data.values() if v['n']), 'filled')

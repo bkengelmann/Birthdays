@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a nightly memory drill
-   IDEA a brass-framed sidewalk plaque: the month peg on top, the date peg (that day's celebrity) below
-   PICTURE the month peg emblem drawn large on pink terrazzo, the celebrity and hook in brass lettering under it
+   IDEA a brass-framed sidewalk plaque: month peg and day peg side by side on top, that date's celebrity below
+   PICTURE two peg emblems drawn large on pink terrazzo, the celebrity and hook in brass lettering under them
    COLOUR charcoal terrazzo ground, coral-pink peg panel, brass, warm off-white ink
    TYPE Oswald (brass sidewalk lettering) + Barlow
    LAYOUT phone: title, peg plaque, answers, bottom tabs; wide: plaque left, answers right */
@@ -35,12 +35,17 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:12px;p
 .train{display:grid;gap:18px;align-items:start}
 @media(min-width:820px){.train{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
 .plaque{width:100%;max-width:440px;margin:0 auto;border-radius:18px;overflow:hidden;border:2px solid var(--brass2);box-shadow:0 10px 30px rgba(0,0,0,.45);background:#2b292e}
-.pegside{position:relative;background-color:var(--pink);background-image:radial-gradient(circle at 20% 30%,#f4c7c1 1.2px,transparent 1.8px),radial-gradient(circle at 70% 65%,#b56f6a 1px,transparent 1.6px),radial-gradient(circle at 45% 80%,#f2d6cf 1.4px,transparent 2px);background-size:26px 26px,33px 33px,19px 19px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#4a300a;border-bottom:3px solid var(--brass)}
-.pegside .tagl{position:absolute;top:10px;left:14px;font:600 13px Oswald,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4f45}
-.pegart{width:52%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 clamp(64px,22vw,110px)/1 Oswald,Impact,sans-serif;color:#4a300a}
+.pegside{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background-color:var(--pink);background-image:radial-gradient(circle at 20% 30%,#f4c7c1 1.2px,transparent 1.8px),radial-gradient(circle at 70% 65%,#b56f6a 1px,transparent 1.6px),radial-gradient(circle at 45% 80%,#f2d6cf 1.4px,transparent 2px);background-size:26px 26px,33px 33px,19px 19px;color:#4a300a;border-bottom:3px solid var(--brass);--hole:var(--pink)}
+.pcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:30px 8px 14px;min-height:200px;position:relative}
+.pcell+.pcell{border-left:2px dashed rgba(122,79,69,.35)}
+.pcell .tagl{position:absolute;top:10px;left:0;right:0;text-align:center}
+.plaque.only-m .pcell.dcell,.plaque.only-d .pcell.mcell{display:none}
+.plaque.only-m .pegside,.plaque.only-d .pegside{grid-template-columns:minmax(0,1fr)!important}
+.pegside .tagl{font:600 13px Oswald,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4f45}
+.pegart{width:min(82%,150px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 clamp(54px,18vw,96px)/1 Oswald,Impact,sans-serif;color:#4a300a}
 .pegart svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,230,220,.5))}
-.pegart.q{font-size:clamp(80px,26vw,130px);color:rgba(74,48,10,.35)}
-.pegname{font:600 22px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;padding:0 12px;min-height:1.1em}
+.pegart.q{color:rgba(74,48,10,.35)}
+.pegname{font:600 clamp(17px,5vw,22px)/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;padding:0 12px;min-height:1.1em}
 .dateside{padding:14px 18px 18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .dateside .tagl{font:600 13px Oswald,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 #pWhen{font:600 17px/1.1 Oswald,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
@@ -122,6 +127,13 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--dim);margin:0 0 10px}
 .legend .dot{margin:0 5px 0 0}
 .plaque.monthonly .dateside .tagl{visibility:hidden}
+.pegsub{font-size:13px;color:#7a4f45;text-align:center;min-height:1em}
+.row-d{grid-template-columns:2.4em 30px minmax(0,1fr)!important}
+.row-d .di{width:28px;height:28px;color:var(--brass);align-self:center}
+.pegc .em,.mhead .em{--hole:#cfa452}
+.months .btn,.mtabs .btn{--hole:#2f2c33}
+.btn.sel{--hole:var(--brass)}
+.pegs+h2{margin-top:22px}
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
 .stat div{background:#232126;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .stat b{display:block;font:600 24px/1 Oswald,Impact,sans-serif;color:var(--ink)}
@@ -130,18 +142,51 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="pg-ball" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="50" cy="44" r="26"/><path d="M24 44h52M50 18v52M31 27q19 14 38 0M31 61q19-14 38 0M50 70v20M36 90h28"/></g></symbol>
-    <symbol id="pg-heart" viewBox="0 0 100 100"><path fill="currentColor" d="M50 86C18 62 10 42 20 29c9-12 25-9 30 5 5-14 21-17 30-5 10 13 2 33-30 57z"/></symbol>
-    <symbol id="pg-shamrock" viewBox="0 0 100 100"><g fill="currentColor"><path id="lf" d="M50 48c-15-4-24-17-15-28 7-8 15-2 15 6 0-8 8-14 15-6 9 11 0 24-15 28z"/><use href="#lf" transform="rotate(120 50 50)"/><use href="#lf" transform="rotate(240 50 50)"/></g><path d="M52 54q6 20 18 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
-    <symbol id="pg-egg" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M50 10c18 0 30 32 30 48 0 19-13 32-30 32S20 77 20 58c0-16 12-48 30-48z"/><path d="M22 50l9-8 9 8 10-8 10 8 9-8 9 8"/><path d="M21 66l9-8 9 8 11-8 10 8 10-8 9 8"/></g></symbol>
-    <symbol id="pg-tulip" viewBox="0 0 100 100"><path fill="currentColor" d="M32 18l9 13 9-15 9 15 9-13v20c0 13-8 21-18 21s-18-8-18-21z"/><path d="M50 58v34M50 80q-12-12-22-8M50 86q12-12 22-8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
-    <symbol id="pg-cap" viewBox="0 0 100 100"><path fill="currentColor" d="M6 40l44-18 44 18-44 18z"/><path d="M26 49v17c9 9 39 9 48 0V49M86 44v26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="76" r="6" fill="currentColor"/></symbol>
-    <symbol id="pg-fireworks" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" id="fw"></g></symbol>
-    <symbol id="pg-sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="18" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" id="sr"></g></symbol>
-    <symbol id="pg-apple" viewBox="0 0 100 100"><path fill="currentColor" d="M50 36c-10-8-30-7-30 14 0 18 14 38 23 38 4 0 5-2 7-2s3 2 7 2c9 0 23-20 23-38 0-21-20-22-30-14z"/><path d="M50 36q0-14 6-22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path fill="currentColor" d="M55 24q13-10 21 0-12 9-21 0z"/></symbol>
-    <symbol id="pg-pumpkin" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 28c-24 0-36 14-36 31s15 29 36 29 36-12 36-29-12-31-36-31z"/><path d="M50 28q-3-10 4-16"/></g><g fill="currentColor"><path d="M30 52l8-11 8 11z"/><path d="M54 52l8-11 8 11z"/><path d="M28 64q22 18 44 0l-6 6-5-5-6 6-5-6-6 6-5-5z"/></g></symbol>
-    <symbol id="pg-turkey" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"><path d="M50 66L18 44M50 66L28 24M50 66V16M50 66L72 24M50 66L82 44"/></g><circle cx="50" cy="66" r="19" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M42 84v10M58 84v10"/></g></symbol>
-    <symbol id="pg-tree" viewBox="0 0 100 100"><path fill="currentColor" d="M50 8l16 22h-9l18 24H64l20 26H16l20-26H25l18-24h-9z"/><path d="M50 80v14" fill="none" stroke="currentColor" stroke-width="8"/></symbol>
+    <!-- month pegs: sound of the month's name -->
+    <symbol id="pg-mop" viewBox="0 0 100 100"><path fill="currentColor" d="M18 52h64l-8 40H26z"/><path d="M14 52h72" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M58 52L80 6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M40 52q-4-14 4-18M50 52q0-14 8-18M30 52q-6-10 0-16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="pg-fez" viewBox="0 0 100 100"><path fill="currentColor" d="M32 30q18-6 36 0l8 56q-26 8-52 0z"/><path d="M50 26q14 4 24 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path fill="currentColor" d="M68 56h12l-2 18h-8z"/></symbol>
+    <symbol id="pg-marsh" viewBox="0 0 100 100"><path d="M10 92L50 52" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-45 64 38)"><rect x="44" y="22" width="40" height="32" rx="12" fill="currentColor"/></g><path d="M74 8q6 8 0 12M84 14q6 8 0 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="pg-ape" viewBox="0 0 100 100"><circle cx="16" cy="50" r="10" fill="currentColor"/><circle cx="84" cy="50" r="10" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M16 50a34 36 0 1 0 68 0a34 36 0 1 0-68 0zM33 42a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM55 42a6 6 0 1 0 12 0a6 6 0 1 0-12 0zM30 66c0-10 9-14 20-14s20 4 20 14-9 16-20 16-20-6-20-16z"/><circle cx="44" cy="62" r="3" fill="currentColor"/><circle cx="56" cy="62" r="3" fill="currentColor"/><path d="M40 72q10 6 20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="pg-mayo" viewBox="0 0 100 100"><rect x="28" y="10" width="44" height="14" rx="3" fill="currentColor"/><rect x="22" y="28" width="56" height="62" rx="12" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="46" width="56" height="24" fill="currentColor"/><text x="50" y="64" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="16" style="fill:var(--hole,#e3a19c)">MAYO</text></symbol>
+    <symbol id="pg-gym" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M14 92V40M38 92V28M62 92V28M86 92V40"/><path d="M14 40L38 28h24l24 12"/><path d="M14 62h72M14 82h72"/><path d="M38 46h24"/></g></symbol>
+    <symbol id="pg-jewel" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M12 38L30 16h40l18 22L50 90z"/><path d="M12 38h76M30 16l10 22 10-22 10 22 10-22M40 38l10 52 10-52"/></g></symbol>
+    <symbol id="pg-auger" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h56" stroke-width="9"/><path d="M50 12v80" stroke-width="6"/><path d="M30 38l40 8-40 8 40 8-40 8 40 8" stroke-width="6"/></g></symbol>
+    <symbol id="pg-scepter" viewBox="0 0 100 100"><path d="M50 44v50" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="30" r="14" fill="currentColor"/><path d="M50 2v14M43 9h14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="40" y="44" width="20" height="7" rx="2" fill="currentColor"/></symbol>
+    <symbol id="pg-octo" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M24 50c0-34 52-34 52 0v8H24zM36 44a5 5 0 1 0 10 0a5 5 0 1 0-10 0zM54 44a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M28 58q-14 14-4 30"/><path d="M40 58q-6 18 2 32"/><path d="M50 58q4 18-4 32"/><path d="M60 58q8 16 0 32"/><path d="M72 58q14 14 4 30"/></g></symbol>
+    <symbol id="pg-orange" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M16 56a34 34 0 1 0 68 0a34 34 0 1 0-68 0zM43 66a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"/><path d="M50 22V12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path fill="currentColor" d="M52 14q14-12 26-2-14 10-26 2z"/></symbol>
+    <symbol id="pg-deck" viewBox="0 0 100 100"><rect x="18" y="16" width="44" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="5" transform="rotate(-14 40 47)"/><rect x="38" y="22" width="44" height="62" rx="6" fill="currentColor"/><path style="fill:var(--hole,#e3a19c)" d="M60 34c-10 10-15 15-15 22 0 5 5 8 10 5-1 5-3 8-5 10h20c-2-2-4-5-5-10 5 3 10 0 10-5 0-7-5-12-15-22z"/></symbol>
+    <!-- day pegs: Major System -->
+    <symbol id="dp-1" viewBox="0 0 100 100"><path fill="currentColor" d="M40 8h20l-5 14h-10z"/><path fill="currentColor" d="M45 24h10l12 54-17 18-17-18z"/></symbol>
+    <symbol id="dp-2" viewBox="0 0 100 100"><circle cx="48" cy="62" r="26" fill="currentColor"/><circle cx="70" cy="32" r="13" fill="currentColor"/><circle cx="64" cy="16" r="5" fill="currentColor"/><circle cx="72" cy="14" r="5" fill="currentColor"/><circle cx="80" cy="18" r="5" fill="currentColor"/><path fill="currentColor" d="M82 30l12 5-12 5z"/><path fill="currentColor" d="M26 54L8 32l6 30z"/><path d="M42 86v10M56 86v10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="dp-3" viewBox="0 0 100 100"><ellipse cx="60" cy="40" rx="30" ry="22" transform="rotate(-35 60 40)" fill="currentColor"/><path d="M38 62L18 82" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="12" cy="80" r="7" fill="currentColor"/><circle cx="20" cy="88" r="7" fill="currentColor"/></symbol>
+    <symbol id="dp-4" viewBox="0 0 100 100"><path d="M18 82L78 22" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path fill="currentColor" d="M90 10L62 20l18 18z"/><path fill="currentColor" d="M22 78l-14-2 6-8 12 0zM22 78l-2 14 8-6 0-12z"/></symbol>
+    <symbol id="dp-5" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M22 20l10 12q18-8 36 0l10-12 2 24c4 8 4 20 0 28-6 14-20 22-30 22S26 86 20 72c-4-8-4-20 0-28zM28 46a11 11 0 1 0 22 0a11 11 0 1 0-22 0zM50 46a11 11 0 1 0 22 0a11 11 0 1 0-22 0z"/><circle cx="39" cy="46" r="4" fill="currentColor"/><circle cx="61" cy="46" r="4" fill="currentColor"/><path style="fill:var(--hole,#e3a19c)" d="M45 58h10l-5 8z"/></symbol>
+    <symbol id="dp-6" viewBox="0 0 100 100"><path fill="currentColor" d="M8 76c0-12 2-24 8-32l12 6c8 4 18 2 24-6l6-10c10 12 24 20 34 24 4 2 6 8 6 14v10H8z"/><path d="M8 82h88" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="dp-7" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M28 28h44c4 0 6 4 6 8l-4 30c0 14-10 24-24 24S26 80 26 66l-4-30c0-4 2-8 6-8zM34 72c0-6 7-10 16-10s16 4 16 10-7 10-16 10-16-4-16-10zM34 44a5 5 0 1 0 10 0a5 5 0 1 0-10 0zM56 44a5 5 0 1 0 10 0a5 5 0 1 0-10 0z"/><circle cx="43" cy="72" r="3" fill="currentColor"/><circle cx="57" cy="72" r="3" fill="currentColor"/><path d="M30 28Q14 22 14 8M70 28Q86 22 86 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><ellipse cx="14" cy="38" rx="9" ry="5" fill="currentColor"/><ellipse cx="86" cy="38" rx="9" ry="5" fill="currentColor"/></symbol>
+    <symbol id="dp-8" viewBox="0 0 100 100"><path d="M34 40q0-20 16-20t16 20" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" fill-rule="evenodd" d="M6 48c0-8 20-12 44-12s44 4 44 12-20 14-44 14S6 56 6 48zM24 49a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM46 51a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM68 49a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/><path d="M36 66l-10 28M50 66v28M64 66l10 28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/></symbol>
+    <symbol id="dp-9" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M10 56c6-26 74-26 80 0zM34 46a8 3 0 1 0 16 0a8 3 0 1 0-16 0zM54 44a8 3 0 1 0 16 0a8 3 0 1 0-16 0z"/><path fill="currentColor" d="M8 60h84l-10 24H18z"/></symbol>
+    <symbol id="dp-10" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M14 22c0-4 4-8 8-8h56c4 0 8 4 8 8v56c0 4-4 8-8 8H22c-4 0-8-4-8-8zM24 32a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM62 32a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM43 50a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM24 68a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM62 68a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"/></symbol>
+    <symbol id="dp-11" viewBox="0 0 100 100"><circle cx="28" cy="16" r="9" fill="currentColor"/><circle cx="72" cy="16" r="9" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M26 32a24 22 0 1 0 48 0a24 22 0 1 0-48 0zM38 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM54 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM44 42a6 4 0 1 0 12 0a6 4 0 1 0-12 0z"/><ellipse cx="50" cy="74" rx="26" ry="22" fill="currentColor"/><circle cx="24" cy="62" r="9" fill="currentColor"/><circle cx="76" cy="62" r="9" fill="currentColor"/></symbol>
+    <symbol id="dp-12" viewBox="0 0 100 100"><ellipse cx="46" cy="62" rx="28" ry="17" fill="currentColor"/><path d="M64 56Q74 22 88 18" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><ellipse cx="88" cy="16" rx="9" ry="6" fill="currentColor"/><path d="M22 64Q10 70 4 86" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M30 72v20M60 72v20" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></symbol>
+    <symbol id="dp-13" viewBox="0 0 100 100"><circle cx="50" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="39" cy="34" r="5" fill="currentColor"/><circle cx="61" cy="34" r="5" fill="currentColor"/><path d="M32 24l12 2M68 24l-12 2M38 52h24M40 52v16M60 52v16M40 68h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path fill="currentColor" d="M50 84l-18-10v20zM50 84l18-10v20z"/></symbol>
+    <symbol id="dp-14" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M36 44h28l-4 30-10 18-10-18zM42 56a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM52 56a3 3 0 1 0 6 0a3 3 0 1 0-6 0z"/><ellipse cx="28" cy="50" rx="10" ry="5" transform="rotate(20 28 50)" fill="currentColor"/><ellipse cx="72" cy="50" rx="10" ry="5" transform="rotate(-20 72 50)" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M42 44Q30 26 34 6M34 24l-14-8M33 14l-10-10"/><path d="M58 44Q70 26 66 6M66 24l14-8M67 14l10-10"/></g></symbol>
+    <symbol id="dp-15" viewBox="0 0 100 100"><path d="M10 16h80" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M24 16h52v72H24zM24 66h52v6H24zM24 76h52v4H24z"/></symbol>
+    <symbol id="dp-16" viewBox="0 0 100 100"><path fill="currentColor" d="M14 24a46 46 0 0 0 52 52z"/><path d="M40 50L72 20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="74" cy="18" r="6" fill="currentColor"/><path d="M52 66v24M38 92h28" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="dp-17" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M30 24a18 18 0 0 1 34 8c0 6-2 10-6 14 14 0 30 4 34 14 4 12-10 28-40 28S8 76 12 60c2-8 10-12 22-12-6-6-8-14-4-24zM44 28a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/><path fill="currentColor" d="M64 32l20 2-18 8z"/></symbol>
+    <symbol id="dp-18" viewBox="0 0 100 100"><rect x="12" y="30" width="76" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><rect x="22" y="40" width="44" height="34" rx="4" fill="currentColor"/><circle cx="77" cy="46" r="4" fill="currentColor"/><circle cx="77" cy="60" r="4" fill="currentColor"/><path d="M50 30L34 8M50 30L68 8M26 84l-6 10M74 84l6 10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="dp-19" viewBox="0 0 100 100"><path fill="currentColor" d="M8 44h84v6c0 18-14 30-34 30H42C22 80 8 68 8 50z"/><path d="M22 78l-6 14M78 78l6 14" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M80 44V20q0-8-8-8h-6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="32" r="6" fill="currentColor"/><circle cx="46" cy="24" r="8" fill="currentColor"/><circle cx="60" cy="34" r="5" fill="currentColor"/></symbol>
+    <symbol id="dp-20" viewBox="0 0 100 100"><path d="M54 8c-2 26-26 46-26 62 0 12 12 16 20 10 4 8 16 8 20 0 6 4 12-2 10-8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dp-21" viewBox="0 0 100 100"><circle cx="40" cy="36" r="28" fill="none" stroke="currentColor" stroke-width="6"/><path d="M22 18l36 36M14 32l28 28M30 12l30 30M58 18L22 54M66 32L40 60M50 10L16 44" stroke="currentColor" stroke-width="2.5"/><path d="M60 56l30 36" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+    <symbol id="dp-22" viewBox="0 0 100 100"><path d="M50 8v18M50 20l-10-12M50 20l10-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M50 26C30 34 16 48 16 64c0 16 16 26 34 26s34-10 34-26c0-16-14-30-34-38z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M50 30c-12 10-18 24-18 36s8 22 18 24M50 30c12 10 18 24 18 36s-8 22-18 24M50 30v60" fill="none" stroke="currentColor" stroke-width="4"/><path d="M42 90l-4 8M50 90v8M58 90l4 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="dp-23" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4L74 50H26z"/><path d="M26 54h48c0 24-10 40-24 40S26 78 26 54z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 62q4 6 0 12M44 66q4 8 0 16M56 66q-4 8 0 16M66 62q-4 6 0 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="58" r="7" fill="currentColor"/></symbol>
+    <symbol id="dp-24" viewBox="0 0 100 100"><rect x="8" y="38" width="84" height="18" rx="9" fill="currentColor"/><path d="M14 52c0 18 10 28 36 28s36-10 36-28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M20 47l8-5 8 5 8-5 8 5 8-5 8 5 8-5 8 5" fill="none" style="stroke:var(--hole,#e3a19c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dp-25" viewBox="0 0 100 100"><g transform="rotate(35 50 50)"><rect x="30" y="8" width="40" height="10" rx="3" fill="currentColor"/><path fill="currentColor" d="M44 18h12v60l-6 18-6-18z"/></g></symbol>
+    <symbol id="dp-26" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M50 8L92 84H8zM44 50a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM56 66a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM34 70a3 3 0 1 0 6 0a3 3 0 1 0-6 0z"/><path fill="currentColor" d="M22 84h56c0 6-4 8-6 8s-4-4-6-4-2 8-8 8-6-8-8-8-4 6-8 6-4-6-8-6-4 4-6 4-6-2-6-8z"/></symbol>
+    <symbol id="dp-27" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M36 94l4-30c-10-6-16-18-12-30 2-8 10-14 18-16l6-12 4 12c12 4 24 18 30 32 2 8-2 12-8 10l-16-6-6 12 2 28zM46 32a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/></symbol>
+    <symbol id="dp-28" viewBox="0 0 100 100"><path fill="currentColor" d="M90 8c4 18-6 40-30 58l-10-10z"/><path d="M50 56l-6 6" stroke="currentColor" stroke-width="6"/><path d="M44 62L14 92" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></symbol>
+    <symbol id="dp-29" viewBox="0 0 100 100"><ellipse cx="34" cy="34" rx="14" ry="20" transform="rotate(-30 34 34)" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="62" cy="30" rx="14" ry="20" transform="rotate(25 62 30)" fill="none" stroke="currentColor" stroke-width="4"/><path fill="currentColor" fill-rule="evenodd" d="M14 62c0-12 16-20 34-20s34 8 34 20-16 20-34 20-34-8-34-20zM36 46h6v32h-6zM54 46h6v32h-6z"/><path fill="currentColor" d="M82 62l14 0-12 6z"/><circle cx="14" cy="58" r="6" fill="currentColor"/></symbol>
+    <symbol id="dp-30" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M14 70c0-22 20-38 42-38 14 0 26 8 30 20 2 6 0 10-6 12-4 10-16 16-30 16H24c-6 0-10-4-10-10zM68 50a4 4 0 1 0 8 0a4 4 0 1 0-8 0z"/><circle cx="56" cy="28" r="12" fill="currentColor"/><path d="M14 74Q2 90 20 92" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="dp-31" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M28 92c-16-18-20-48-8-64 4-6 12-6 14 2l2 6 2-18c2-10 14-10 16 0v18l4-14c2-10 14-8 14 2l-2 22 8-8c8-6 16 2 10 10L72 72c-8 14-22 20-44 20zM40 52a12 10 0 1 0 24 0a12 10 0 1 0-24 0z"/><circle cx="52" cy="52" r="7" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
@@ -157,7 +202,7 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
         <button data-m="scene" aria-pressed="true">Date to scene</button>
         <button data-m="pick" aria-pressed="false">Pick the celebrity</button>
         <button data-m="day" aria-pressed="false">Celebrity to date</button>
-        <button data-m="month" aria-pressed="false">Month pegs</button>
+        <button data-m="month" aria-pressed="false">Peg drill</button>
       </div>
       <select id="scope" aria-label="Which dates"></select>
       <select id="len" aria-label="Session length">
@@ -169,8 +214,8 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <div class="train">
       <div>
         <div class="plaque" id="plaque">
-          <div class="pegside"><span class="tagl">Month peg</span><div class="pegart" id="pegArt"></div><div class="pegname" id="pegName"></div></div>
-          <div class="dateside"><span class="tagl">Date peg</span><div id="pWhen"></div><div id="pStar"></div><div id="pHook"></div></div>
+          <div class="pegside"><div class="pcell mcell"><span class="tagl" id="mTag">Month peg</span><div class="pegart" id="pegArt"></div><div class="pegname" id="pegName"></div><div class="pegsub" id="mSub"></div></div><div class="pcell dcell"><span class="tagl" id="dTag">Day peg</span><div class="pegart" id="dArt"></div><div class="pegname" id="dName"></div><div class="pegsub" id="dSub"></div></div></div>
+          <div class="dateside"><span class="tagl">Celebrity</span><div id="pWhen"></div><div id="pStar"></div><div id="pHook"></div></div>
         </div>
       </div>
       <div class="panel" id="answers"></div>
@@ -192,6 +237,9 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <h2>Month pegs</h2>
     <p class="muted" id="pegNote"></p>
     <div class="pegs" id="pegs"></div>
+    <h2>Day pegs</h2>
+    <p class="muted" id="dpegNote"></p>
+    <div class="pegs" id="dpegs"></div>
     <div class="panel" style="margin-top:18px" id="progress"></div>
     <div class="panel" style="margin-top:18px">
       <h2>Backup</h2>
@@ -239,19 +287,24 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DIM = [31,29,31,30,31,30,31,31,30,31,30,31];
 const PEG_DEF = [
-  ['New Year ball drop', 'ball', 'Times Square ball sliding down its pole'],
-  ['Valentine heart', 'heart', 'A giant red heart'],
-  ['Shamrock', 'shamrock', 'St. Patrick\'s three-leaf clover'],
-  ['Easter egg', 'egg', 'A huge painted egg'],
-  ['Tulip', 'tulip', 'May flowers'],
-  ['Graduation cap', 'cap', 'Caps flying in June'],
-  ['Fireworks', 'fireworks', 'Fourth of July bursts'],
-  ['Blazing sun', 'sun', 'Dog days, heat shimmering'],
-  ['Red apple', 'apple', 'Back to school, apple for the teacher'],
-  ['Jack-o\'-lantern', 'pumpkin', 'Halloween grin'],
-  ['Turkey', 'turkey', 'Thanksgiving bird, tail fanned'],
-  ['Christmas tree', 'tree', 'Lit tree with a star']
+  ['Janitor\'s mop bucket', 'mop', 'Sounds like JAN-itor'],
+  ['Fez', 'fez', 'Sounds like FEb, a fez'],
+  ['Marshmallow', 'marsh', 'Sounds like MARch, MARSHmallow'],
+  ['Ape', 'ape', 'Sounds like APril, APE'],
+  ['Mayo jar', 'mayo', 'Sounds like MAY-o'],
+  ['Jungle gym', 'gym', 'Sounds like JUNe, JUNgle gym'],
+  ['Jewel', 'jewel', 'Sounds like JUly, JEWel'],
+  ['Ice auger', 'auger', 'Sounds like AUGust, AUGer'],
+  ['Scepter', 'scepter', 'Sounds like SEPtember, sCEPTER'],
+  ['Octopus', 'octo', 'Sounds like OCTober, OCTopus'],
+  ['Navel orange', 'orange', 'Sounds like NOVember, NAVel'],
+  ['Deck of cards', 'deck', 'Sounds like DECember, DECK']
 ];
+/* day pegs 1-31, Major System: 0 s/z, 1 t/d, 2 n, 3 m, 4 r, 5 l, 6 j/sh/ch, 7 k/g, 8 f/v, 9 p/b */
+const DAY_DEF = [null, 'Tie', 'Hen', 'Ham', 'Arrow', 'Owl', 'Shoe', 'Cow', 'UFO', 'Pie', 'Dice', 'Teddy bear', 'Dino', 'Dummy', 'Deer', 'Towel', 'Dish', 'Duck', 'TV', 'Tub',
+  'Nose', 'Net', 'Onion', 'Gnome', 'Wiener', 'Nail', 'Nacho', 'Nag', 'Knife', 'Honeybee', 'Mouse', 'Mitt'];
+const MAJ = ['s/z', 't/d', 'n', 'm', 'r', 'l', 'j/sh/ch', 'k/g', 'f/v', 'p/b'];
+const majorOf = d => String(d).split('').map(c => MAJ[+c]).join(' + ');
 const KEY = 'birthday-stars-v1';
 const $ = s => document.querySelector(s);
 const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : String(x)); return e; };
@@ -260,65 +313,72 @@ const key = (m, d) => String(m + 1).padStart(2, '0') + '-' + String(d).padStart(
 const mOf = k => +k.slice(0, 2) - 1, dOf = k => +k.slice(3);
 const label = k => MON[mOf(k)] + ' ' + dOf(k);
 const longLabel = k => MONTH[mOf(k)] + ' ' + dOf(k);
+const ordinal = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* burst rays for the fireworks and sun emblems */
-{ const ray = (g, n, r1, r2, dots) => { for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n, x1 = 50 + r1 * Math.cos(a), y1 = 50 + r1 * Math.sin(a), x2 = 50 + r2 * Math.cos(a), y2 = 50 + r2 * Math.sin(a);
-    const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`); g.append(l);
-    if (dots) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', (50 + (r2 + 7) * Math.cos(a)).toFixed(1)); c.setAttribute('cy', (50 + (r2 + 7) * Math.sin(a)).toFixed(1)); c.setAttribute('r', '3'); c.setAttribute('fill', 'currentColor'); c.setAttribute('stroke', 'none'); g.append(c); } } };
-  ray(document.getElementById('fw'), 12, 8, 34, true); ray(document.getElementById('sr'), 12, 26, 42, false); }
 
-let S = { edits: {}, stats: {}, people: [], pegs: Array(12).fill('') };
+let S = { edits: {}, stats: {}, people: [], mp: Array(12).fill(''), dp: Array(32).fill('') };
 try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') S = Object.assign(S, o); } } catch (e) {}
-if (!Array.isArray(S.pegs) || S.pegs.length !== 12) S.pegs = Array(12).fill('');
+delete S.pegs; /* holiday-era pegs from v1-v3 */
+if (!Array.isArray(S.mp) || S.mp.length !== 12) S.mp = Array(12).fill('');
+if (!Array.isArray(S.dp) || S.dp.length !== 32) S.dp = Array(32).fill('');
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-const pegName = m => S.pegs[m] || PEG_DEF[m][0];
-const pegIcon = m => !S.pegs[m] || S.pegs[m].toLowerCase() === PEG_DEF[m][0].toLowerCase() ? PEG_DEF[m][1] : null;
-const emblem = (m, cls) => { const ic = pegIcon(m); if (!ic) return h('span', { class: cls || '' }, (pegName(m)[0] || '?').toUpperCase()); const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#pg-' + ic); s.append(u); return s; };
+const pegName = m => S.mp[m] || PEG_DEF[m][0];
+const dayName = d => S.dp[d] || DAY_DEF[d];
+const pegIcon = m => !S.mp[m] || S.mp[m].toLowerCase() === PEG_DEF[m][0].toLowerCase() ? 'pg-' + PEG_DEF[m][1] : null;
+const dayIcon = d => !S.dp[d] || S.dp[d].toLowerCase() === DAY_DEF[d].toLowerCase() ? 'dp-' + d : null;
+const symbol = (id, txt, cls) => { if (!id) return h('span', { class: cls || '' }, (txt[0] || '?').toUpperCase()); const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
+const emblem = (m, cls) => symbol(pegIcon(m), pegName(m), cls);
+const demblem = (d, cls) => symbol(dayIcon(d), dayName(d), cls);
 
 const entry = k => { if (k in S.edits) { const ed = S.edits[k]; if (!ed) return null; const b = BASE[k] || {}; return Object.assign({}, ed, { open: false, note: b.n === ed.n ? b.note : undefined }); } return BASE[k] || null; };
 const filled = k => { const e = entry(k); return !!(e && e.n); };
 const ALL = []; for (let m = 0; m < 12; m++) for (let d = 1; d <= DIM[m]; d++) ALL.push(key(m, d));
 const filledKeys = () => ALL.filter(filled);
-const sceneText = (k, who) => { const e = entry(k); return (who ? who + ' + ' : '') + pegName(mOf(k)) + ' + ' + (e && e.n ? e.n : '?'); };
+const sceneText = (k, who) => { const e = entry(k); return (who ? who + ' + ' : '') + pegName(mOf(k)) + ' + ' + dayName(dOf(k)) + ' + ' + (e && e.n ? e.n : '?'); };
 const status = k => { const s = S.stats[k]; if (!s || !s.n) return 'new'; if (s.last === 'miss') return 'miss'; if (s.st >= 3 && (s.ms || 0) < 6000) return 'strong'; return 'shaky'; };
 const rec = (k, ok, ms) => { const s = S.stats[k] || (S.stats[k] = { n: 0, ok: 0, miss: 0, st: 0 }); s.n = (s.n || 0) + 1; ok ? s.ok = (s.ok || 0) + 1 : s.miss = (s.miss || 0) + 1; s.st = ok ? (s.st || 0) + 1 : 0; s.last = ok ? 'ok' : 'miss'; s.t = Date.now(); if (ms) s.ms = s.ms ? Math.round(s.ms * .6 + Math.min(ms, 20000) * .4) : Math.min(ms, 20000); save(); };
 const weight = k => { const s = S.stats[k]; if (!s || !s.n) return 4; let w = s.st === 0 ? 6 : 1 / s.st; if ((s.ms || 0) > 6000) w += 1.5; return w + Math.min((Date.now() - (s.t || 0)) / 864e5, 14) / 7; };
 
 /* ---------- scene card: month peg on top, date peg (celebrity) below ---------- */
 /* o.m: month index to show its peg, or null to hide it; o.when / o.star: text, '?' hides; o.k: date key whose hook to show */
+/* o.m month index, o.d day number; o.showM / o.showD reveal each peg; o.only 'm' or 'd' for a single-peg card */
 const setCard = o => {
-  const art = $('#pegArt'), nm = $('#pegName');
-  art.replaceChildren(); art.className = 'pegart';
-  if (o.m == null) { art.classList.add('q'); art.textContent = o.art || '?'; nm.textContent = o.pegLabel || ''; }
-  else { art.append(emblem(o.m)); nm.textContent = pegName(o.m); }
+  const cell = (artSel, nameSel, subSel, show, node, name, sub) => { const art = $(artSel); art.replaceChildren(); art.className = 'pegart';
+    if (show) { art.append(node()); $(nameSel).textContent = name(); $(subSel).textContent = o.subs ? sub() : ''; } else { art.classList.add('q'); art.textContent = '?'; $(nameSel).textContent = ''; $(subSel).textContent = ''; } };
+  cell('#pegArt', '#pegName', '#mSub', o.m != null && o.showM, () => emblem(o.m), () => pegName(o.m), () => pegIcon(o.m) ? PEG_DEF[o.m][2] : '');
+  cell('#dArt', '#dName', '#dSub', o.d != null && o.showD, () => demblem(o.d), () => dayName(o.d), () => 'Major: ' + majorOf(o.d));
+  $('#mTag').textContent = o.only === 'm' || o.m == null || !o.showM ? 'Month peg' : 'Month peg · ' + MON[o.m];
+  $('#dTag').textContent = o.only === 'd' || o.d == null || !o.showD ? 'Day peg' : 'Day peg · ' + o.d;
   const w = $('#pWhen'); w.textContent = o.when || ''; w.className = o.bigWhen ? 'big' : '';
   const st = $('#pStar'); st.textContent = o.star == null ? '' : o.star; st.className = o.star === '?' ? 'q' : '';
   const hk = $('#pHook'); hk.replaceChildren(); const e = o.k ? entry(o.k) : null;
   if (e) { if (e.h) hk.append(e.h); if (e.note) hk.append(h('span', { class: 'note' }, e.note)); } else if (o.sub) hk.append(o.sub);
-  /* a separate day peg (1 to 31) would slot in here, between the date and the celebrity */
-  const t = $('#plaque'); t.classList.toggle('monthonly', !!o.monthOnly); t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+  const t = $('#plaque'); t.classList.toggle('monthonly', !!o.only || !!o.monthOnly); t.classList.toggle('only-m', o.only === 'm'); t.classList.toggle('only-d', o.only === 'd');
+  t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
 };
-const full = k => setCard({ m: mOf(k), when: longLabel(k), star: entry(k).n, k });
+const full = k => setCard({ m: mOf(k), d: dOf(k), showM: true, showD: true, when: longLabel(k), star: entry(k).n, k });
 
 /* ---------- today ---------- */
 { const now = new Date(), k = key(now.getMonth(), now.getDate()), e = entry(k);
-  $('#today').append('Today, ' + label(k) + ': ', h('b', {}, pegName(now.getMonth()) + (e && e.n ? ' + ' + e.n : '')), e && e.n ? '' : ', no celebrity yet'); }
+  $('#today').append('Today, ' + label(k) + ': ', h('b', {}, pegName(now.getMonth()) + ' + ' + dayName(now.getDate()) + (e && e.n ? ' + ' + e.n : '')), e && e.n ? '' : ', no celebrity yet'); }
 
 /* ---------- training ---------- */
 let mode = 'scene', T = null, timer = 0;
 const scopeSel = $('#scope');
 const buildScope = () => {
   const cur = scopeSel.value || 'all', fk = filledKeys();
+  if (mode === 'month') { scopeSel.replaceChildren(h('option', { value: 'pa' }, 'All pegs (43)'), h('option', { value: 'pm' }, 'Month pegs (12)'), h('option', { value: 'pd' }, 'Day pegs (31)'));
+    scopeSel.value = ['pa', 'pm', 'pd'].includes(cur) ? cur : 'pa'; scopeSel.disabled = false; return; }
   scopeSel.replaceChildren(h('option', { value: 'all' }, 'All dates (' + fk.length + ')'));
   const weak = fk.filter(k => ['miss', 'shaky'].includes(status(k))).length;
   if (weak) scopeSel.append(h('option', { value: 'weak' }, 'Weak spots (' + weak + ')'));
   MONTH.forEach((m, i) => { const n = fk.filter(k => mOf(k) === i).length; if (n) scopeSel.append(h('option', { value: 'm' + i }, m + ' (' + n + ')')); });
   scopeSel.value = [...scopeSel.options].some(o => o.value === cur) ? cur : 'all';
-  scopeSel.disabled = mode === 'month';
+  scopeSel.disabled = false;
 };
-const pool = () => { if (mode === 'month') return MON.map((_, i) => 'M' + i); const fk = filledKeys(), v = scopeSel.value; if (v === 'weak') return fk.filter(k => ['miss', 'shaky'].includes(status(k))); if (v[0] === 'm') return fk.filter(k => mOf(k) === +v.slice(1)); return fk; };
+const pool = () => { if (mode === 'month') { const v = scopeSel.value, ms = MON.map((_, i) => 'M' + i), ds = DAY_DEF.slice(1).map((_, i) => 'D' + (i + 1)); return v === 'pm' ? ms : v === 'pd' ? ds : ms.concat(ds); } const fk = filledKeys(), v = scopeSel.value; if (v === 'weak') return fk.filter(k => ['miss', 'shaky'].includes(status(k))); if (v[0] === 'm') return fk.filter(k => mOf(k) === +v.slice(1)); return fk; };
 const draw = (keys, n) => { const bag = keys.slice(), out = []; while (out.length < n && bag.length) { const ws = bag.map(weight), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0; while (r > ws[i] && i < ws.length - 1) { r -= ws[i]; i++; } out.push(bag.splice(i, 1)[0]); } return out; };
 const startSession = (keys) => {
   clearTimeout(timer); buildScope();
@@ -329,7 +389,7 @@ const startSession = (keys) => {
 };
 const answersEl = $('#answers');
 const miss = k => { if (!T.misses.includes(k)) T.misses.push(k); if (!T.requeued[k]) { T.requeued[k] = 1; T.q.splice(Math.min(T.i + 4, T.q.length), 0, k); } };
-const grade = (k, ok) => { T.scored++; if (ok) T.right++; if (k[0] !== 'M') rec(k, ok, T.ms || Date.now() - T.t0); if (!ok) miss(k); };
+const grade = (k, ok) => { T.scored++; if (ok) T.right++; if (k[0] !== 'M' && k[0] !== 'D') rec(k, ok, T.ms || Date.now() - T.t0); if (!ok) miss(k); };
 const seen = () => { if (!T.ms) T.ms = Date.now() - T.t0; };
 const advance = () => { clearTimeout(timer); T.i++; showCard(); };
 const gotMissed = k => h('div', { class: 'pair' },
@@ -338,28 +398,28 @@ const gotMissed = k => h('div', { class: 'pair' },
 const monthGrid = (onPick) => { const box = h('div', { class: 'months' }); MON.forEach((mn, i) => box.append(h('button', { class: 'btn', 'data-m': i, 'aria-label': MONTH[i] + ', ' + pegName(i), onclick: () => { [...box.children].forEach(b => b.classList.toggle('sel', +b.dataset.m === i)); onPick(i); } }, emblem(i), mn))); return box; };
 const showCard = () => {
   answersEl.replaceChildren(); clearTimeout(timer);
-  if (!T || !T.q.length) { setCard({ m: null, when: 'Empty set', bigWhen: true, star: null, monthOnly: true }); answersEl.append(h('p', {}, 'Nothing to drill in this set. Pick another set, or fill dates in Calendar.')); return; }
+  if (!T || !T.q.length) { setCard({ when: 'Empty set', bigWhen: true, star: null, monthOnly: true }); answersEl.append(h('p', {}, 'Nothing to drill in this set. Pick another set, or fill dates in Calendar.')); return; }
   if (T.i >= T.q.length) return summary();
   const k = T.q[T.i];
   T.t0 = Date.now(); T.ms = 0;
   answersEl.append(h('div', { class: 'prog' }, h('span', {}, 'Card ' + (T.i + 1) + ' of ' + T.q.length), h('span', {}, h('b', {}, T.right), ' right')));
-  if (k[0] === 'M') { /* month peg card */
-    const m = +k.slice(1);
-    setCard({ m: null, when: MONTH[m], bigWhen: true, star: null, monthOnly: true });
-    const act = h('div', {}, h('p', { class: 'muted' }, 'What is this month\'s peg? See it, then check.'),
+  if (k[0] === 'M' || k[0] === 'D') { /* single peg card */
+    const isM = k[0] === 'M', n = +k.slice(1), ask = isM ? MONTH[n] : 'The ' + ordinal(n);
+    setCard(isM ? { m: n, showM: false, only: 'm', when: ask, bigWhen: true, star: null } : { d: n, showD: false, only: 'd', when: ask, bigWhen: true, star: null });
+    const act = h('div', {}, h('p', { class: 'muted' }, isM ? 'What is this month\'s peg? See it, then check.' : 'What is this day\'s peg? Decode it: ' + majorOf(n) + '.'),
       h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { seen();
-        setCard({ m, when: MONTH[m], bigWhen: true, star: null, monthOnly: true, sub: pegIcon(m) ? PEG_DEF[m][2] : '' });
+        setCard(isM ? { m: n, showM: true, only: 'm', when: ask, bigWhen: true, star: null, subs: true } : { d: n, showD: true, only: 'd', when: ask, bigWhen: true, star: null, subs: true });
         act.replaceChildren(gotMissed(k)); } }, 'Show the peg'));
     answersEl.append(act); return;
   }
   const e = entry(k), m = mOf(k);
   if (mode === 'scene') {
-    setCard({ m: null, when: longLabel(k), bigWhen: true, star: '?' });
-    const act = h('div', {}, h('p', { class: 'muted' }, 'Build the scene: the ' + MONTH[m] + ' peg with the celebrity born on this day acting on it. Then check.'),
+    setCard({ m, d: dOf(k), when: longLabel(k), bigWhen: true, star: '?' });
+    const act = h('div', {}, h('p', { class: 'muted' }, 'Build the scene: the ' + MONTH[m] + ' peg, the day ' + dOf(k) + ' peg, and the celebrity born on this day using both. Then check.'),
       h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { seen(); full(k); act.replaceChildren(gotMissed(k)); } }, 'Show the scene'));
     answersEl.append(act);
   } else if (mode === 'pick') {
-    setCard({ m, when: longLabel(k), bigWhen: true, star: '?' });
+    setCard({ m, d: dOf(k), showM: true, showD: true, when: longLabel(k), bigWhen: true, star: '?' });
     const fk = filledKeys().filter(x => x !== k && entry(x).n !== e.n);
     let others = shuffle(fk.filter(x => mOf(x) === m)); if (others.length < 3) others = others.concat(shuffle(fk.filter(x => mOf(x) !== m)));
     const opts = shuffle([k, ...others.slice(0, 3)]);
@@ -369,23 +429,23 @@ const showCard = () => {
       answersEl.append(h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
       if (ok) timer = setTimeout(advance, 1400); };
     opts.forEach(x => { const b = h('button', { class: 'btn', 'data-k': x }, entry(x).n); b.onclick = () => done(b, x === k); box.append(b); });
-    answersEl.append(h('p', { class: 'muted' }, 'Who is born on this date, acting on the ' + pegName(m).toLowerCase() + '?'), box);
+    answersEl.append(h('p', { class: 'muted' }, 'Who is born on this date, with the ' + pegName(m).toLowerCase() + ' and the ' + dayName(dOf(k)).toLowerCase() + '?'), box);
   } else {
-    setCard({ m: null, when: '?', bigWhen: true, star: e.n });
+    setCard({ m, d: dOf(k), when: '?', bigWhen: true, star: e.n });
     let pm = -1; const dBox = h('div', { class: 'days' });
     const finish = (d) => { const ok = pm === m && d === dOf(k);
       answersEl.querySelectorAll('.months .btn,.days .btn').forEach(b => b.disabled = true);
       seen(); full(k); grade(k, ok);
-      answersEl.append(h('p', { id: 'dayRes', class: ok ? '' : 'muted' }, ok ? 'Right: ' + longLabel(k) + '.' : 'You picked ' + MON[pm] + ' ' + d + '. It\'s ' + longLabel(k) + ', on the ' + pegName(m).toLowerCase() + '.'),
+      answersEl.append(h('p', { id: 'dayRes', class: ok ? '' : 'muted' }, ok ? 'Right: ' + longLabel(k) + '.' : 'You picked ' + MON[pm] + ' ' + d + '. It\'s ' + longLabel(k) + ': the ' + pegName(m).toLowerCase() + ' and the ' + dayName(dOf(k)).toLowerCase() + '.'),
         h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
       if (ok) timer = setTimeout(advance, 1400); };
     const mBox = monthGrid(i => { pm = i; dBox.replaceChildren(); for (let d = 1; d <= DIM[i]; d++) dBox.append(h('button', { class: 'btn', 'data-d': d, onclick: () => finish(d) }, d)); });
-    answersEl.append(h('p', { class: 'muted' }, 'Which month peg is this celebrity acting on, and which day?'), mBox, dBox);
+    answersEl.append(h('p', { class: 'muted' }, 'Which month peg and day peg belong with this celebrity?'), mBox, dBox);
   }
 };
 const summary = () => {
-  setCard({ m: null, art: '\u2713', when: 'Done', bigWhen: true, star: T.scored ? T.right + ' of ' + T.scored + ' right' : null, monthOnly: true });
-  const items = T.misses.map(k => k[0] === 'M' ? h('li', {}, h('b', {}, MONTH[+k.slice(1)] + ': ' + pegName(+k.slice(1))))
+  setCard({ when: 'Done', bigWhen: true, star: T.scored ? T.right + ' of ' + T.scored + ' right' : null, monthOnly: true });
+  const items = T.misses.map(k => k[0] === 'M' ? h('li', {}, h('b', {}, MONTH[+k.slice(1)] + ': ' + pegName(+k.slice(1)))) : k[0] === 'D' ? h('li', {}, h('b', {}, 'Day ' + k.slice(1) + ': ' + dayName(+k.slice(1))))
     : h('li', {}, h('b', {}, label(k) + ': ' + sceneText(k)), h('div', { class: 'muted' }, entry(k).h || '')));
   answersEl.replaceChildren(h('h2', {}, 'Session done'),
     h('p', {}, T.misses.length ? 'Run these scenes once more in your head:' : 'Every scene landed.'),
@@ -411,14 +471,14 @@ const renderCal = () => {
   const L = $('#dlist'); L.replaceChildren();
   ALL.filter(k => mOf(k) === calM).forEach(k => { const e = entry(k), f = filled(k);
     const r = h('button', { class: 'row-d' + (f ? '' : ' empty') + (k === calK ? ' on' : ''), 'data-k': k },
-      h('span', { class: 'd' }, dOf(k)), h('span', {}, h('span', { class: 'n' }, f ? e.n : (e && e.open ? 'Open: pick from your candidates' : 'No celebrity yet'), f ? h('span', { class: 'dot s-' + status(k), title: status(k) }) : null), f && e.h ? h('span', { class: 'h' }, e.h) : null));
+      h('span', { class: 'd' }, dOf(k)), demblem(dOf(k), 'di'), h('span', {}, h('span', { class: 'n' }, f ? e.n : (e && e.open ? 'Open: pick from your candidates' : 'No celebrity yet'), f ? h('span', { class: 'dot s-' + status(k), title: status(k) }) : null), f && e.h ? h('span', { class: 'h' }, e.h) : null));
     r.onclick = () => { calK = k; renderCal(); if (innerWidth < 820) $('#editor').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
     L.append(r); });
   renderEditor();
 };
 const renderEditor = () => {
   const ed = $('#editor'); ed.replaceChildren();
-  if (!calK) { ed.append(h('h2', {}, 'The scene'), h('p', {}, 'Every date is one picture: the ' + MONTH[calM] + ' peg, ' + pegName(calM).toLowerCase() + ', with that day\'s celebrity (the date peg) acting on it.'),
+  if (!calK) { ed.append(h('h2', {}, 'The scene'), h('p', {}, 'Every date is one picture: the ' + MONTH[calM] + ' peg (' + pegName(calM).toLowerCase() + '), the day peg, and that date\'s celebrity using both.'),
       h('p', { class: 'muted' }, 'Tap a day to see its scene or change its celebrity. Pick faces you can see in two seconds, doing something.')); return; }
   const k = calK, e = entry(k), base = BASE[k];
   const nI = h('input', { type: 'text', id: 'eName', value: e && e.n ? e.n : '', placeholder: 'Celebrity', maxlength: 60 });
@@ -442,13 +502,19 @@ const renderEditor = () => {
 };
 
 /* ---------- pegs ---------- */
+const pegCard = (id, label, val, tag, art, onSet) => { const inp = h('input', { type: 'text', id, value: val, maxlength: 40, 'aria-label': label + ' peg' });
+  inp.addEventListener('change', () => { onSet(inp.value.trim()); save(); exportText(); renderPegs(); });
+  return h('div', { class: 'pegc' }, h('div', { class: 'em' }, art), h('label', { for: id }, label), inp, h('span', { class: 'tag', style: 'grid-column:2' }, tag)); };
 const renderPegs = () => {
-  const own = S.pegs.filter(Boolean).length;
-  $('#pegNote').textContent = own === 12 ? 'All 12 are yours. Each one is the backdrop for every date in its month.' : 'Holiday pegs stick because they are already vivid. ' + (12 - own) + ' of these are my proposals: type over any one to make it yours.';
+  const ownM = S.mp.filter(Boolean).length, ownD = S.dp.filter(Boolean).length;
+  $('#pegNote').textContent = 'Each one sounds like its month, so it never looks like a day peg. ' + (ownM ? ownM + ' changed by you. ' : '') + 'Type over any one to change it.';
+  $('#dpegNote').textContent = 'Major System: 0 s/z, 1 t/d, 2 n, 3 m, 4 r, 5 l, 6 j/sh/ch, 7 k/g, 8 f/v, 9 p/b. Forget a peg and you can rebuild it from the sounds. ' + (ownD ? ownD + ' changed by you.' : '');
   const P = $('#pegs'); P.replaceChildren();
-  MONTH.forEach((m, i) => { const inp = h('input', { type: 'text', id: 'peg' + i, value: pegName(i), maxlength: 40, 'aria-label': m + ' peg' });
-    inp.addEventListener('change', () => { const v = inp.value.trim(); S.pegs[i] = v && v.toLowerCase() !== PEG_DEF[i][0].toLowerCase() ? v : (v ? PEG_DEF[i][0] : ''); save(); exportText(); renderPegs(); });
-    P.append(h('div', { class: 'pegc' }, h('div', { class: 'em' }, emblem(i)), h('label', { for: 'peg' + i }, m), inp, h('span', { class: 'tag', style: 'grid-column:2' }, S.pegs[i] ? 'Yours' : 'Proposed: ' + PEG_DEF[i][2]))); });
+  MONTH.forEach((m, i) => P.append(pegCard('peg' + i, m, pegName(i), S.mp[i] ? 'Yours' : PEG_DEF[i][2], emblem(i),
+    v => { S.mp[i] = v && v.toLowerCase() !== PEG_DEF[i][0].toLowerCase() ? v : ''; })));
+  const D = $('#dpegs'); D.replaceChildren();
+  for (let d = 1; d <= 31; d++) D.append(pegCard('dpeg' + d, 'Day ' + d, dayName(d), (S.dp[d] ? 'Yours. ' : '') + 'Major: ' + majorOf(d), demblem(d),
+    v => { S.dp[d] = v && v.toLowerCase() !== DAY_DEF[d].toLowerCase() ? v : ''; }));
   renderProgress(); exportText();
 };
 const renderProgress = (asking) => {
@@ -460,7 +526,7 @@ const renderProgress = (asking) => {
       ? [h('span', { class: 'muted', style: 'align-self:center' }, 'Clear every date\'s drill history?'), h('button', { class: 'btn bad', id: 'resetYes', onclick: () => { S.stats = {}; save(); renderProgress(); exportText(); } }, 'Yes, reset'), h('button', { class: 'btn', onclick: () => renderProgress() }, 'Cancel')]
       : h('button', { class: 'btn', id: 'resetStats', onclick: () => renderProgress(true) }, 'Reset drill progress')));
 };
-const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 2, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, pegs: S.pegs, stats: S.stats }); };
+const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 3, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, mp: S.mp, dp: S.dp, stats: S.stats }); };
 $('#copyExp').addEventListener('click', () => { const t = $('#exp'); const ok = () => { $('#copyExp').textContent = 'Copied'; setTimeout(() => $('#copyExp').textContent = 'Copy backup', 1500); };
   try { navigator.clipboard.writeText(t.value).then(ok, () => t.select()); } catch (e) { t.select(); } });
 const loadBtn = $('#loadImp');
@@ -473,7 +539,8 @@ loadBtn.addEventListener('click', () => {
       const clean = v => typeof v === 'string' ? v.slice(0, 120) : '';
       S.edits = {}; for (const [k, v] of Object.entries(o.edits || {})) if (ALL.includes(k)) S.edits[k] = v ? { n: clean(v.n), h: clean(v.h) } : null;
       S.people = (o.people || []).filter(p => p && Number.isInteger(p.m) && p.m >= 0 && p.m < 12 && Number.isInteger(p.d) && p.d >= 1 && p.d <= DIM[p.m]).map(p => ({ name: clean(p.name), m: p.m, d: p.d }));
-      S.pegs = Array.isArray(o.pegs) && o.pegs.length === 12 ? o.pegs.map(clean) : Array(12).fill('');
+      S.mp = Array.isArray(o.mp) && o.mp.length === 12 ? o.mp.map(clean) : Array(12).fill('');
+      S.dp = Array.isArray(o.dp) && o.dp.length === 32 ? o.dp.map(clean) : Array(32).fill('');
       S.stats = {}; const num = v => Number.isFinite(v) ? v : 0;
       if (o.stats && typeof o.stats === 'object') for (const [k, v] of Object.entries(o.stats)) if (ALL.includes(k) && v && typeof v === 'object') S.stats[k] = { n: num(v.n), ok: num(v.ok), miss: num(v.miss), st: num(v.st), last: v.last === 'miss' ? 'miss' : 'ok', t: num(v.t), ms: num(v.ms) };
       save(); $('#imp').value = ''; msg.textContent = 'Backup loaded.'; restoreImp(); renderPegs(); startSession(); } }, 'Yes, load it'),
@@ -486,10 +553,10 @@ MON.forEach((m, i) => pmSel.append(h('option', { value: i }, m)));
 const fillDays = () => { const v = pdSel.value; pdSel.replaceChildren(); for (let d = 1; d <= DIM[+pmSel.value]; d++) pdSel.append(h('option', { value: d }, d)); if (v && +v <= DIM[+pmSel.value]) pdSel.value = v; };
 pmSel.addEventListener('change', fillDays); fillDays();
 const daysUntil = (m, d) => { const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let b = new Date(t.getFullYear(), m, d); if (m === 1 && d === 29 && b.getMonth() !== 1) b = new Date(t.getFullYear(), 2, 1); if (b < t) b = new Date(t.getFullYear() + 1, m, d); return Math.round((b - t) / 864e5); };
-const personScene = p => { const k = key(p.m, p.d), e = entry(k); return e && e.n ? sceneText(k, p.name) + (e.h ? ': ' + e.h : '') : p.name + ' + ' + pegName(p.m) + '. No celebrity for ' + label(k) + ' yet.'; };
+const personScene = p => { const k = key(p.m, p.d), e = entry(k); return e && e.n ? sceneText(k, p.name) + (e.h ? ': ' + e.h : '') : p.name + ' + ' + pegName(p.m) + ' + ' + dayName(p.d) + '. No celebrity for ' + label(k) + ' yet.'; };
 const renderPeople = () => {
   const L = $('#plist'); L.replaceChildren();
-  if (!S.people.length) L.append(h('li', {}, h('span', { class: 'muted', style: 'grid-column:1/-1' }, 'No one yet. Add a friend and you get their scene: them, the month peg and the celebrity on their date.')));
+  if (!S.people.length) L.append(h('li', {}, h('span', { class: 'muted', style: 'grid-column:1/-1' }, 'No one yet. Add a friend and you get their scene: them, the month peg, the day peg and the celebrity on their date.')));
   S.people.slice().sort((a, b) => daysUntil(a.m, a.d) - daysUntil(b.m, b.d)).forEach(p => { const du = daysUntil(p.m, p.d);
     L.append(h('li', {}, h('div', {}, h('div', { class: 'who' }, p.name), h('div', { class: 'pw' }, MON[p.m] + ' ' + p.d + (du === 0 ? ' · today' : du <= 14 ? ' · in ' + du + ' day' + (du === 1 ? '' : 's') : ''))),
       h('button', { class: 'x', 'aria-label': 'Remove ' + p.name, onclick: () => { S.people = S.people.filter(x => x !== p); save(); renderPeople(); } }, 'Remove'),

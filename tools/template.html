@@ -11,12 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a nightly memory drill
-   IDEA the Hollywood Walk of Fame: every date is a star, and the brass emblem under it is the month peg
-   PICTURE one big pink terrazzo star (the date peg) with a brass medallion carrying the month-peg emblem
-   COLOUR charcoal terrazzo ground, coral-pink star, brass, warm off-white ink
+   IDEA a brass-framed sidewalk plaque: the month peg on top, the date peg (that day's celebrity) below
+   PICTURE the month peg emblem drawn large on pink terrazzo, the celebrity and hook in brass lettering under it
+   COLOUR charcoal terrazzo ground, coral-pink peg panel, brass, warm off-white ink
    TYPE Oswald (brass sidewalk lettering) + Barlow
-   LAYOUT phone: title, star tile, scene line, answers, bottom tabs; wide: star left, answers right */
-:root{color-scheme:dark;--bg:#1f1d22;--panel:#2a282e;--line:#3d3a41;--ink:#f3ece0;--dim:#b9b0a3;--pink:#e3a19c;--brass:#d2ad62;--brassInk:#5a3d0e;--ok:#9ccf9f;--bad:#ef7470}
+   LAYOUT phone: title, peg plaque, answers, bottom tabs; wide: plaque left, answers right */
+:root{color-scheme:dark;--bg:#1f1d22;--panel:#2a282e;--line:#3d3a41;--ink:#f3ece0;--dim:#b9b0a3;--pink:#e3a19c;--brass:#d2ad62;--brass2:#a8802f;--ok:#9ccf9f;--warn:#e8b65a;--bad:#ef7470}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background-color:var(--bg);background-image:radial-gradient(circle at 20% 30%,#3a363d 1px,transparent 1.7px),radial-gradient(circle at 70% 60%,#4a4436 1px,transparent 1.8px),radial-gradient(circle at 40% 85%,#2c2a30 1.6px,transparent 2.3px);background-size:23px 23px,31px 31px,17px 17px;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
@@ -34,19 +34,23 @@ h2{font:600 22px/1.15 Oswald,Impact,sans-serif;margin:0 0 10px;color:var(--brass
 select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:16px}
 .train{display:grid;gap:18px;align-items:start}
 @media(min-width:820px){.train{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
-.tile{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:400/420;user-select:none}
-.tile>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#starTxt{position:absolute;left:21%;right:21%;top:30%;height:17%;display:flex;align-items:center;justify-content:center;text-align:center;font:600 30px/1.02 Oswald,Impact,sans-serif;text-transform:uppercase;color:var(--brassInk);overflow:hidden;text-shadow:0 1px 0 rgba(255,235,220,.45)}
-#starTxt.big{font-size:clamp(34px,11vw,50px)}
-#medal{position:absolute;left:41.5%;width:17%;top:83.3%;height:16.2%;display:flex;align-items:center;justify-content:center;font:700 26px/1 Oswald,Impact,sans-serif;color:#3a2808}
-#medal svg{width:72%;height:72%}
-.scene{text-align:center;margin:12px auto 0;max-width:440px;min-height:3.4em}
-.scene .when{display:block;font:600 15px/1.2 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--brass)}
-.scene .peg{display:block;font-size:19px;font-weight:600;margin-top:2px}
-.scene .hk{display:block;font-size:16px;color:var(--ink)}
-.scene .note{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.plaque{width:100%;max-width:440px;margin:0 auto;border-radius:18px;overflow:hidden;border:2px solid var(--brass2);box-shadow:0 10px 30px rgba(0,0,0,.45);background:#2b292e}
+.pegside{position:relative;background-color:var(--pink);background-image:radial-gradient(circle at 20% 30%,#f4c7c1 1.2px,transparent 1.8px),radial-gradient(circle at 70% 65%,#b56f6a 1px,transparent 1.6px),radial-gradient(circle at 45% 80%,#f2d6cf 1.4px,transparent 2px);background-size:26px 26px,33px 33px,19px 19px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#4a300a;border-bottom:3px solid var(--brass)}
+.pegside .tagl{position:absolute;top:10px;left:14px;font:600 13px Oswald,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4f45}
+.pegart{width:52%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 clamp(64px,22vw,110px)/1 Oswald,Impact,sans-serif;color:#4a300a}
+.pegart svg{width:100%;height:100%;filter:drop-shadow(0 2px 0 rgba(255,230,220,.5))}
+.pegart.q{font-size:clamp(80px,26vw,130px);color:rgba(74,48,10,.35)}
+.pegname{font:600 22px/1.1 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:center;padding:0 12px;min-height:1.1em}
+.dateside{padding:14px 18px 18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.dateside .tagl{font:600 13px Oswald,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#pWhen{font:600 17px/1.1 Oswald,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+#pWhen.big{font-size:clamp(40px,12vw,58px);letter-spacing:.02em}
+#pStar{font:600 clamp(26px,7.5vw,36px)/1.08 Oswald,Impact,sans-serif;text-transform:uppercase;color:var(--ink)}
+#pStar.q{color:#6d6873}
+#pHook{font-size:16px;color:var(--ink)}
+#pHook .note{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.prog{color:var(--dim);font-size:14px;margin-bottom:10px}
+.prog{display:flex;justify-content:space-between;color:var(--dim);font-size:14px;margin-bottom:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#353239;font-weight:600;cursor:pointer}
 .btn:active{transform:translateY(1px)}
 .btn.main{background:var(--brass);border-color:var(--brass);color:#24180a}
@@ -111,9 +115,17 @@ nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:re
 nav button{background:none;border:0;padding:10px 4px 12px;font:600 15px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);cursor:pointer}
 nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--brass)}
 @media(max-width:420px){h1{font-size:28px}.seg button{padding:8px 9px}}
-@media(prefers-reduced-motion:no-preference){.tile.flip .starg{animation:pop .35s ease}}
-@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
-.starg{transform-origin:200px 188px}
+@media(prefers-reduced-motion:no-preference){.plaque.flip .pegart,.plaque.flip #pStar{animation:pop .35s ease}}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,#6d6873);margin-left:6px;vertical-align:1px}
+.s-new{--c:#6d6873}.s-shaky{--c:var(--warn)}.s-strong{--c:var(--ok)}.s-miss{--c:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--dim);margin:0 0 10px}
+.legend .dot{margin:0 5px 0 0}
+.plaque.monthonly .dateside .tagl{visibility:hidden}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.stat div{background:#232126;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:600 24px/1 Oswald,Impact,sans-serif;color:var(--ink)}
+.prog b{color:var(--ok);font-weight:600}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -143,8 +155,8 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <div class="controls">
       <div class="seg" id="modes" role="group" aria-label="Drill">
         <button data-m="scene" aria-pressed="true">Date to scene</button>
-        <button data-m="pick" aria-pressed="false">Pick the star</button>
-        <button data-m="day" aria-pressed="false">Star to date</button>
+        <button data-m="pick" aria-pressed="false">Pick the celebrity</button>
+        <button data-m="day" aria-pressed="false">Celebrity to date</button>
         <button data-m="month" aria-pressed="false">Month pegs</button>
       </div>
       <select id="scope" aria-label="Which dates"></select>
@@ -156,35 +168,10 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     </div>
     <div class="train">
       <div>
-        <div class="tile" id="tile">
-          <svg viewBox="0 0 400 420" aria-hidden="true">
-            <defs>
-              <pattern id="spk" width="40" height="40" patternUnits="userSpaceOnUse">
-                <rect width="40" height="40" fill="#e3a19c"/>
-                <circle cx="6" cy="9" r="1.4" fill="#f4c7c1"/><circle cx="27" cy="5" r="1" fill="#b56f6a"/><circle cx="19" cy="22" r="1.6" fill="#f2d6cf"/><circle cx="33" cy="30" r="1.2" fill="#c47c76"/><circle cx="9" cy="33" r="1" fill="#fbe1da"/><circle cx="36" cy="16" r=".9" fill="#a5615c"/>
-              </pattern>
-              <pattern id="spk2" width="34" height="34" patternUnits="userSpaceOnUse">
-                <rect width="34" height="34" fill="#2b292e"/>
-                <circle cx="5" cy="7" r="1.3" fill="#49444d"/><circle cx="22" cy="12" r="1" fill="#5b5346"/><circle cx="14" cy="26" r="1.5" fill="#3a363e"/><circle cx="29" cy="28" r=".9" fill="#6a6152"/>
-              </pattern>
-              <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d690"/><stop offset=".55" stop-color="#c99d48"/><stop offset="1" stop-color="#8f6a24"/></linearGradient>
-              <radialGradient id="medalg" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".6" stop-color="#cfa452"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
-            </defs>
-            <rect x="2" y="2" width="396" height="416" rx="14" fill="url(#spk2)" stroke="#45414a" stroke-width="2"/>
-            <rect x="12" y="12" width="376" height="396" rx="8" fill="none" stroke="url(#brass)" stroke-width="2" opacity=".55"/>
-            <g class="starg">
-              <polygon id="starShadow" fill="#141215" opacity=".55" transform="translate(4 6)"/>
-              <polygon id="starPoly" fill="url(#spk)" stroke="url(#brass)" stroke-width="6"/>
-              <polygon id="starInner" fill="none" stroke="#f7d9d2" stroke-width="1.5" opacity=".55"/>
-            </g>
-            <circle cx="200" cy="375" r="37" fill="#141215" opacity=".5" transform="translate(2 4)"/>
-            <circle cx="200" cy="375" r="37" fill="url(#medalg)" stroke="#7d5a1b" stroke-width="2"/>
-            <circle cx="200" cy="375" r="31" fill="none" stroke="#7d5a1b" stroke-width="1" opacity=".6"/>
-          </svg>
-          <div id="starTxt"></div>
-          <div id="medal"></div>
+        <div class="plaque" id="plaque">
+          <div class="pegside"><span class="tagl">Month peg</span><div class="pegart" id="pegArt"></div><div class="pegname" id="pegName"></div></div>
+          <div class="dateside"><span class="tagl">Date peg</span><div id="pWhen"></div><div id="pStar"></div><div id="pHook"></div></div>
         </div>
-        <div class="scene" id="scene"></div>
       </div>
       <div class="panel" id="answers"></div>
     </div>
@@ -205,9 +192,10 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <h2>Month pegs</h2>
     <p class="muted" id="pegNote"></p>
     <div class="pegs" id="pegs"></div>
+    <div class="panel" style="margin-top:18px" id="progress"></div>
     <div class="panel" style="margin-top:18px">
       <h2>Backup</h2>
-      <p class="muted">Your stars, pegs and people live in this browser only. Copy the backup somewhere safe now and then.</p>
+      <p class="muted">Your celebrities, pegs, people and drill progress live in this browser only. Copy the backup somewhere safe now and then.</p>
       <textarea id="exp" readonly aria-label="Backup text"></textarea>
       <div class="acts"><button class="btn" id="copyExp">Copy backup</button></div>
       <label for="imp">Paste a backup to load it</label>
@@ -294,28 +282,29 @@ const filled = k => { const e = entry(k); return !!(e && e.n); };
 const ALL = []; for (let m = 0; m < 12; m++) for (let d = 1; d <= DIM[m]; d++) ALL.push(key(m, d));
 const filledKeys = () => ALL.filter(filled);
 const sceneText = (k, who) => { const e = entry(k); return (who ? who + ' + ' : '') + pegName(mOf(k)) + ' + ' + (e && e.n ? e.n : '?'); };
-/* quiet repetition only: a missed date comes back sooner; nothing is shown */
-const rec = (k, ok) => { const s = S.stats[k] || (S.stats[k] = {}); s.miss = ok ? 0 : 1; s.t = Date.now(); save(); };
-const weight = k => { const s = S.stats[k]; if (!s) return 3; return (s.miss ? 6 : 1) + Math.min((Date.now() - (s.t || 0)) / 864e5, 14) / 7; };
+const status = k => { const s = S.stats[k]; if (!s || !s.n) return 'new'; if (s.last === 'miss') return 'miss'; if (s.st >= 3 && (s.ms || 0) < 6000) return 'strong'; return 'shaky'; };
+const rec = (k, ok, ms) => { const s = S.stats[k] || (S.stats[k] = { n: 0, ok: 0, miss: 0, st: 0 }); s.n = (s.n || 0) + 1; ok ? s.ok = (s.ok || 0) + 1 : s.miss = (s.miss || 0) + 1; s.st = ok ? (s.st || 0) + 1 : 0; s.last = ok ? 'ok' : 'miss'; s.t = Date.now(); if (ms) s.ms = s.ms ? Math.round(s.ms * .6 + Math.min(ms, 20000) * .4) : Math.min(ms, 20000); save(); };
+const weight = k => { const s = S.stats[k]; if (!s || !s.n) return 4; let w = s.st === 0 ? 6 : 1 / s.st; if ((s.ms || 0) > 6000) w += 1.5; return w + Math.min((Date.now() - (s.t || 0)) / 864e5, 14) / 7; };
 
-/* ---------- star ---------- */
-const star = (cx, cy, R, r) => { const p = []; for (let i = 0; i < 10; i++) { const a = (-90 + i * 36) * Math.PI / 180, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); };
-$('#starPoly').setAttribute('points', star(200, 188, 172, 70));
-$('#starShadow').setAttribute('points', star(200, 188, 172, 70));
-$('#starInner').setAttribute('points', star(200, 188, 156, 63));
-const fit = el => { el.style.fontSize = ''; let f = parseFloat(getComputedStyle(el).fontSize) || 30, g = 0; while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && f > 13 && g++ < 40) { f -= 1; el.style.fontSize = f + 'px'; } };
-/* medal: a month index shows its peg emblem; a string shows that text */
-const setStar = (txt, big, medal) => {
-  const st = $('#starTxt'); st.className = big ? 'big' : ''; st.textContent = txt; fit(st);
-  const md = $('#medal'); md.replaceChildren(); if (typeof medal === 'number') md.append(emblem(medal)); else if (medal) md.append(medal);
-  const t = $('#tile'); t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
+/* ---------- scene card: month peg on top, date peg (celebrity) below ---------- */
+/* o.m: month index to show its peg, or null to hide it; o.when / o.star: text, '?' hides; o.k: date key whose hook to show */
+const setCard = o => {
+  const art = $('#pegArt'), nm = $('#pegName');
+  art.replaceChildren(); art.className = 'pegart';
+  if (o.m == null) { art.classList.add('q'); art.textContent = o.art || '?'; nm.textContent = o.pegLabel || ''; }
+  else { art.append(emblem(o.m)); nm.textContent = pegName(o.m); }
+  const w = $('#pWhen'); w.textContent = o.when || ''; w.className = o.bigWhen ? 'big' : '';
+  const st = $('#pStar'); st.textContent = o.star == null ? '' : o.star; st.className = o.star === '?' ? 'q' : '';
+  const hk = $('#pHook'); hk.replaceChildren(); const e = o.k ? entry(o.k) : null;
+  if (e) { if (e.h) hk.append(e.h); if (e.note) hk.append(h('span', { class: 'note' }, e.note)); } else if (o.sub) hk.append(o.sub);
+  /* a separate day peg (1 to 31) would slot in here, between the date and the celebrity */
+  const t = $('#plaque'); t.classList.toggle('monthonly', !!o.monthOnly); t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip');
 };
-const setScene = (k, show) => { const el = $('#scene'); el.replaceChildren(); if (!show) return; const e = entry(k);
-  el.append(h('span', { class: 'when' }, longLabel(k)), h('span', { class: 'peg' }, sceneText(k)), e && e.h ? h('span', { class: 'hk' }, e.h) : null, e && e.note ? h('span', { class: 'note' }, e.note) : null); };
+const full = k => setCard({ m: mOf(k), when: longLabel(k), star: entry(k).n, k });
 
 /* ---------- today ---------- */
 { const now = new Date(), k = key(now.getMonth(), now.getDate()), e = entry(k);
-  $('#today').append('Today, ' + label(k) + ': ', h('b', {}, pegName(now.getMonth()) + (e && e.n ? ' + ' + e.n : '')), e && e.n ? '' : ', no star yet'); }
+  $('#today').append('Today, ' + label(k) + ': ', h('b', {}, pegName(now.getMonth()) + (e && e.n ? ' + ' + e.n : '')), e && e.n ? '' : ', no celebrity yet'); }
 
 /* ---------- training ---------- */
 let mode = 'scene', T = null, timer = 0;
@@ -323,22 +312,25 @@ const scopeSel = $('#scope');
 const buildScope = () => {
   const cur = scopeSel.value || 'all', fk = filledKeys();
   scopeSel.replaceChildren(h('option', { value: 'all' }, 'All dates (' + fk.length + ')'));
+  const weak = fk.filter(k => ['miss', 'shaky'].includes(status(k))).length;
+  if (weak) scopeSel.append(h('option', { value: 'weak' }, 'Weak spots (' + weak + ')'));
   MONTH.forEach((m, i) => { const n = fk.filter(k => mOf(k) === i).length; if (n) scopeSel.append(h('option', { value: 'm' + i }, m + ' (' + n + ')')); });
   scopeSel.value = [...scopeSel.options].some(o => o.value === cur) ? cur : 'all';
   scopeSel.disabled = mode === 'month';
 };
-const pool = () => { if (mode === 'month') return MON.map((_, i) => 'M' + i); const fk = filledKeys(), v = scopeSel.value; if (v[0] === 'm') return fk.filter(k => mOf(k) === +v.slice(1)); return fk; };
+const pool = () => { if (mode === 'month') return MON.map((_, i) => 'M' + i); const fk = filledKeys(), v = scopeSel.value; if (v === 'weak') return fk.filter(k => ['miss', 'shaky'].includes(status(k))); if (v[0] === 'm') return fk.filter(k => mOf(k) === +v.slice(1)); return fk; };
 const draw = (keys, n) => { const bag = keys.slice(), out = []; while (out.length < n && bag.length) { const ws = bag.map(weight), tot = ws.reduce((a, b) => a + b, 0); let r = Math.random() * tot, i = 0; while (r > ws[i] && i < ws.length - 1) { r -= ws[i]; i++; } out.push(bag.splice(i, 1)[0]); } return out; };
 const startSession = (keys) => {
   clearTimeout(timer); buildScope();
   const p = keys || pool(), lv = $('#len').value, n = lv === 'all' || mode === 'month' ? p.length : Math.min(+lv, p.length);
   const q = keys || mode === 'month' ? shuffle(p.slice()) : draw(p, n);
-  T = { q, i: 0, misses: [], requeued: {} };
+  T = { q, i: 0, misses: [], requeued: {}, right: 0, scored: 0 };
   showCard();
 };
 const answersEl = $('#answers');
 const miss = k => { if (!T.misses.includes(k)) T.misses.push(k); if (!T.requeued[k]) { T.requeued[k] = 1; T.q.splice(Math.min(T.i + 4, T.q.length), 0, k); } };
-const grade = (k, ok) => { if (k[0] !== 'M') rec(k, ok); if (!ok) miss(k); };
+const grade = (k, ok) => { T.scored++; if (ok) T.right++; if (k[0] !== 'M') rec(k, ok, T.ms || Date.now() - T.t0); if (!ok) miss(k); };
+const seen = () => { if (!T.ms) T.ms = Date.now() - T.t0; };
 const advance = () => { clearTimeout(timer); T.i++; showCard(); };
 const gotMissed = k => h('div', { class: 'pair' },
   h('button', { class: 'btn bad', id: 'bMiss', onclick: () => { grade(k, false); advance(); } }, 'Missed'),
@@ -346,52 +338,53 @@ const gotMissed = k => h('div', { class: 'pair' },
 const monthGrid = (onPick) => { const box = h('div', { class: 'months' }); MON.forEach((mn, i) => box.append(h('button', { class: 'btn', 'data-m': i, 'aria-label': MONTH[i] + ', ' + pegName(i), onclick: () => { [...box.children].forEach(b => b.classList.toggle('sel', +b.dataset.m === i)); onPick(i); } }, emblem(i), mn))); return box; };
 const showCard = () => {
   answersEl.replaceChildren(); clearTimeout(timer);
-  if (!T || !T.q.length) { setStar('No stars here yet', false, '?'); setScene(null); answersEl.append(h('p', {}, 'Nothing to drill in this set. Pick another set, or fill dates in Calendar.')); return; }
+  if (!T || !T.q.length) { setCard({ m: null, when: 'Empty set', bigWhen: true, star: null, monthOnly: true }); answersEl.append(h('p', {}, 'Nothing to drill in this set. Pick another set, or fill dates in Calendar.')); return; }
   if (T.i >= T.q.length) return summary();
   const k = T.q[T.i];
-  answersEl.append(h('div', { class: 'prog' }, 'Card ' + (T.i + 1) + ' of ' + T.q.length));
+  T.t0 = Date.now(); T.ms = 0;
+  answersEl.append(h('div', { class: 'prog' }, h('span', {}, 'Card ' + (T.i + 1) + ' of ' + T.q.length), h('span', {}, h('b', {}, T.right), ' right')));
   if (k[0] === 'M') { /* month peg card */
     const m = +k.slice(1);
-    setStar(MONTH[m], true, '?'); setScene(null);
+    setCard({ m: null, when: MONTH[m], bigWhen: true, star: null, monthOnly: true });
     const act = h('div', {}, h('p', { class: 'muted' }, 'What is this month\'s peg? See it, then check.'),
-      h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { setStar(pegName(m), false, m);
-        $('#scene').replaceChildren(h('span', { class: 'when' }, MONTH[m]), h('span', { class: 'peg' }, pegName(m)), pegIcon(m) ? h('span', { class: 'hk' }, PEG_DEF[m][2]) : null);
+      h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { seen();
+        setCard({ m, when: MONTH[m], bigWhen: true, star: null, monthOnly: true, sub: pegIcon(m) ? PEG_DEF[m][2] : '' });
         act.replaceChildren(gotMissed(k)); } }, 'Show the peg'));
     answersEl.append(act); return;
   }
   const e = entry(k), m = mOf(k);
   if (mode === 'scene') {
-    setStar(label(k), true, '?'); setScene(null);
-    const act = h('div', {}, h('p', { class: 'muted' }, 'Build the scene: the ' + MONTH[m] + ' peg plus the star born on this day. Then check.'),
-      h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { setStar(e.n, false, m); setScene(k, true); act.replaceChildren(gotMissed(k)); } }, 'Show the scene'));
+    setCard({ m: null, when: longLabel(k), bigWhen: true, star: '?' });
+    const act = h('div', {}, h('p', { class: 'muted' }, 'Build the scene: the ' + MONTH[m] + ' peg with the celebrity born on this day acting on it. Then check.'),
+      h('button', { class: 'btn main', id: 'bShow', style: 'width:100%', onclick: () => { seen(); full(k); act.replaceChildren(gotMissed(k)); } }, 'Show the scene'));
     answersEl.append(act);
   } else if (mode === 'pick') {
-    setStar(label(k), true, m); setScene(null);
+    setCard({ m, when: longLabel(k), bigWhen: true, star: '?' });
     const fk = filledKeys().filter(x => x !== k && entry(x).n !== e.n);
     let others = shuffle(fk.filter(x => mOf(x) === m)); if (others.length < 3) others = others.concat(shuffle(fk.filter(x => mOf(x) !== m)));
     const opts = shuffle([k, ...others.slice(0, 3)]);
     const box = h('div', { class: 'choices' });
     const done = (btn, ok) => { [...box.children].forEach(b => { b.disabled = true; if (b.dataset.k === k) b.classList.add('right'); }); if (!ok) btn.classList.add('wrong');
-      setStar(e.n, false, m); setScene(k, true); grade(k, ok);
+      seen(); full(k); grade(k, ok);
       answersEl.append(h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
       if (ok) timer = setTimeout(advance, 1400); };
     opts.forEach(x => { const b = h('button', { class: 'btn', 'data-k': x }, entry(x).n); b.onclick = () => done(b, x === k); box.append(b); });
-    answersEl.append(h('p', { class: 'muted' }, 'Whose star sits on the ' + pegName(m).toLowerCase() + '?'), box);
+    answersEl.append(h('p', { class: 'muted' }, 'Who is born on this date, acting on the ' + pegName(m).toLowerCase() + '?'), box);
   } else {
-    setStar(e.n, false, '?'); setScene(null);
+    setCard({ m: null, when: '?', bigWhen: true, star: e.n });
     let pm = -1; const dBox = h('div', { class: 'days' });
     const finish = (d) => { const ok = pm === m && d === dOf(k);
       answersEl.querySelectorAll('.months .btn,.days .btn').forEach(b => b.disabled = true);
-      setStar(e.n, false, m); setScene(k, true); grade(k, ok);
+      seen(); full(k); grade(k, ok);
       answersEl.append(h('p', { id: 'dayRes', class: ok ? '' : 'muted' }, ok ? 'Right: ' + longLabel(k) + '.' : 'You picked ' + MON[pm] + ' ' + d + '. It\'s ' + longLabel(k) + ', on the ' + pegName(m).toLowerCase() + '.'),
         h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'bNext', onclick: advance }, 'Next')));
       if (ok) timer = setTimeout(advance, 1400); };
     const mBox = monthGrid(i => { pm = i; dBox.replaceChildren(); for (let d = 1; d <= DIM[i]; d++) dBox.append(h('button', { class: 'btn', 'data-d': d, onclick: () => finish(d) }, d)); });
-    answersEl.append(h('p', { class: 'muted' }, 'Which month peg is this star standing on, and which day?'), mBox, dBox);
+    answersEl.append(h('p', { class: 'muted' }, 'Which month peg is this celebrity acting on, and which day?'), mBox, dBox);
   }
 };
 const summary = () => {
-  setStar('Done', true, '★'); setScene(null);
+  setCard({ m: null, art: '\u2713', when: 'Done', bigWhen: true, star: T.scored ? T.right + ' of ' + T.scored + ' right' : null, monthOnly: true });
   const items = T.misses.map(k => k[0] === 'M' ? h('li', {}, h('b', {}, MONTH[+k.slice(1)] + ': ' + pegName(+k.slice(1))))
     : h('li', {}, h('b', {}, label(k) + ': ' + sceneText(k)), h('div', { class: 'muted' }, entry(k).h || '')));
   answersEl.replaceChildren(h('h2', {}, 'Session done'),
@@ -411,26 +404,30 @@ const renderCal = () => {
   const tabs = $('#mtabs'); tabs.replaceChildren();
   MON.forEach((mn, i) => tabs.append(h('button', { class: 'btn' + (i === calM ? ' sel' : ''), onclick: () => { calM = i; calK = null; renderCal(); } }, emblem(i), mn)));
   const filledN = ALL.filter(k => mOf(k) === calM && filled(k)).length;
-  $('#mhead').replaceChildren(h('div', { class: 'em' }, emblem(calM)), h('div', {}, h('h2', {}, MONTH[calM] + ' · ' + pegName(calM)), h('div', { class: 'muted' }, filledN + ' of ' + DIM[calM] + ' days have a star')));
+  const fm = ALL.filter(k => mOf(k) === calM && filled(k)), cnt = st => fm.filter(k => status(k) === st).length;
+  const lg = h('div', { class: 'legend' }); [['strong', 'Strong'], ['shaky', 'Shaky'], ['miss', 'Missed'], ['new', 'Not drilled']].forEach(([c, t]) => lg.append(h('span', {}, h('span', { class: 'dot s-' + c }), t + ' ' + cnt(c))));
+  $('#mhead').replaceChildren(h('div', { class: 'em' }, emblem(calM)), h('div', {}, h('h2', {}, MONTH[calM] + ' · ' + pegName(calM)), h('div', { class: 'muted' }, filledN + ' of ' + DIM[calM] + ' days have a celebrity')));
+  $('#mhead').after(lg); document.querySelectorAll('#v-cal .legend').forEach(x => { if (x !== lg) x.remove(); });
   const L = $('#dlist'); L.replaceChildren();
   ALL.filter(k => mOf(k) === calM).forEach(k => { const e = entry(k), f = filled(k);
     const r = h('button', { class: 'row-d' + (f ? '' : ' empty') + (k === calK ? ' on' : ''), 'data-k': k },
-      h('span', { class: 'd' }, dOf(k)), h('span', {}, h('span', { class: 'n' }, f ? e.n : (e && e.open ? 'Open: pick from your candidates' : 'No star yet')), f && e.h ? h('span', { class: 'h' }, e.h) : null));
+      h('span', { class: 'd' }, dOf(k)), h('span', {}, h('span', { class: 'n' }, f ? e.n : (e && e.open ? 'Open: pick from your candidates' : 'No celebrity yet'), f ? h('span', { class: 'dot s-' + status(k), title: status(k) }) : null), f && e.h ? h('span', { class: 'h' }, e.h) : null));
     r.onclick = () => { calK = k; renderCal(); if (innerWidth < 820) $('#editor').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
     L.append(r); });
   renderEditor();
 };
 const renderEditor = () => {
   const ed = $('#editor'); ed.replaceChildren();
-  if (!calK) { ed.append(h('h2', {}, 'The scene'), h('p', {}, 'Every date is one picture: the ' + MONTH[calM] + ' peg, ' + pegName(calM).toLowerCase() + ', with that day\'s star acting on it.'),
-      h('p', { class: 'muted' }, 'Tap a day to see its scene or change its star. Pick faces you can see in two seconds, doing something.')); return; }
+  if (!calK) { ed.append(h('h2', {}, 'The scene'), h('p', {}, 'Every date is one picture: the ' + MONTH[calM] + ' peg, ' + pegName(calM).toLowerCase() + ', with that day\'s celebrity (the date peg) acting on it.'),
+      h('p', { class: 'muted' }, 'Tap a day to see its scene or change its celebrity. Pick faces you can see in two seconds, doing something.')); return; }
   const k = calK, e = entry(k), base = BASE[k];
   const nI = h('input', { type: 'text', id: 'eName', value: e && e.n ? e.n : '', placeholder: 'Celebrity', maxlength: 60 });
   const hI = h('input', { type: 'text', id: 'eHook', value: e && e.h ? e.h : '', placeholder: 'Image hook: what they are doing', maxlength: 120 });
   ed.append(h('h2', {}, longLabel(k)));
   if (filled(k)) ed.append(h('p', { style: 'margin:0 0 6px;font-weight:600' }, sceneText(k)));
-  ed.append(h('label', { for: 'eName' }, 'Star'), nI, h('label', { for: 'eHook' }, 'Image hook'), hI);
+  ed.append(h('label', { for: 'eName' }, 'Celebrity (date peg)'), nI, h('label', { for: 'eHook' }, 'Image hook'), hI);
   if (e && e.note) ed.append(h('p', { class: 'muted' }, e.note));
+  const st = S.stats[k]; if (filled(k)) ed.append(h('p', { class: 'muted', id: 'eDrill' }, st && st.n ? 'Drilled ' + st.n + ' time' + (st.n === 1 ? '' : 's') + ', ' + (st.ok || 0) + ' right' + (st.ms ? ', usually ' + (st.ms / 1000).toFixed(1) + 's' : '') + '.' : 'Not drilled yet.'));
   if (base && base.alt && !filled(k)) ed.append(h('p', { class: 'muted', style: 'margin:12px 0 0' }, 'Still open. Candidates from your list:'), h('div', { class: 'chips' }, base.alt.map(a => h('button', { class: 'btn', onclick: () => { nI.value = a; nI.focus(); } }, a))));
   const msg = h('p', { class: 'muted', id: 'eMsg' });
   const acts = h('div', { class: 'acts' }, h('button', { class: 'btn main', id: 'eSave', onclick: () => {
@@ -447,14 +444,23 @@ const renderEditor = () => {
 /* ---------- pegs ---------- */
 const renderPegs = () => {
   const own = S.pegs.filter(Boolean).length;
-  $('#pegNote').textContent = own === 12 ? 'All 12 are yours. Each one is the emblem under every star in its month.' : 'Holiday pegs stick because they are already vivid. ' + (12 - own) + ' of these are my proposals: type over any one to make it yours.';
+  $('#pegNote').textContent = own === 12 ? 'All 12 are yours. Each one is the backdrop for every date in its month.' : 'Holiday pegs stick because they are already vivid. ' + (12 - own) + ' of these are my proposals: type over any one to make it yours.';
   const P = $('#pegs'); P.replaceChildren();
   MONTH.forEach((m, i) => { const inp = h('input', { type: 'text', id: 'peg' + i, value: pegName(i), maxlength: 40, 'aria-label': m + ' peg' });
     inp.addEventListener('change', () => { const v = inp.value.trim(); S.pegs[i] = v && v.toLowerCase() !== PEG_DEF[i][0].toLowerCase() ? v : (v ? PEG_DEF[i][0] : ''); save(); exportText(); renderPegs(); });
     P.append(h('div', { class: 'pegc' }, h('div', { class: 'em' }, emblem(i)), h('label', { for: 'peg' + i }, m), inp, h('span', { class: 'tag', style: 'grid-column:2' }, S.pegs[i] ? 'Yours' : 'Proposed: ' + PEG_DEF[i][2]))); });
-  exportText();
+  renderProgress(); exportText();
 };
-const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 2, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, pegs: S.pegs }); };
+const renderProgress = (asking) => {
+  const P = $('#progress'), fk = filledKeys(), c = st => fk.filter(k => status(k) === st).length, open = ALL.filter(k => BASE[k] && BASE[k].open && !filled(k));
+  P.replaceChildren(h('h2', {}, 'Progress'), h('p', { class: 'muted' }, fk.length + ' of 366 dates have a celebrity.'),
+    h('div', { class: 'stat' }, ...[['strong', 'Strong'], ['shaky', 'Shaky'], ['miss', 'Missed last time'], ['new', 'Not drilled']].map(([s2, t]) => h('div', {}, h('b', {}, c(s2)), h('span', { class: 'dot s-' + s2, style: 'margin:0 5px 0 0' }), t))),
+    open.length ? h('p', { class: 'muted' }, 'Still open: ' + open.map(label).join(', ') + '.') : null,
+    h('div', { class: 'acts', id: 'resetActs' }, asking
+      ? [h('span', { class: 'muted', style: 'align-self:center' }, 'Clear every date\'s drill history?'), h('button', { class: 'btn bad', id: 'resetYes', onclick: () => { S.stats = {}; save(); renderProgress(); exportText(); } }, 'Yes, reset'), h('button', { class: 'btn', onclick: () => renderProgress() }, 'Cancel')]
+      : h('button', { class: 'btn', id: 'resetStats', onclick: () => renderProgress(true) }, 'Reset drill progress')));
+};
+const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 2, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, pegs: S.pegs, stats: S.stats }); };
 $('#copyExp').addEventListener('click', () => { const t = $('#exp'); const ok = () => { $('#copyExp').textContent = 'Copied'; setTimeout(() => $('#copyExp').textContent = 'Copy backup', 1500); };
   try { navigator.clipboard.writeText(t.value).then(ok, () => t.select()); } catch (e) { t.select(); } });
 const loadBtn = $('#loadImp');
@@ -468,7 +474,8 @@ loadBtn.addEventListener('click', () => {
       S.edits = {}; for (const [k, v] of Object.entries(o.edits || {})) if (ALL.includes(k)) S.edits[k] = v ? { n: clean(v.n), h: clean(v.h) } : null;
       S.people = (o.people || []).filter(p => p && Number.isInteger(p.m) && p.m >= 0 && p.m < 12 && Number.isInteger(p.d) && p.d >= 1 && p.d <= DIM[p.m]).map(p => ({ name: clean(p.name), m: p.m, d: p.d }));
       S.pegs = Array.isArray(o.pegs) && o.pegs.length === 12 ? o.pegs.map(clean) : Array(12).fill('');
-      S.stats = {};
+      S.stats = {}; const num = v => Number.isFinite(v) ? v : 0;
+      if (o.stats && typeof o.stats === 'object') for (const [k, v] of Object.entries(o.stats)) if (ALL.includes(k) && v && typeof v === 'object') S.stats[k] = { n: num(v.n), ok: num(v.ok), miss: num(v.miss), st: num(v.st), last: v.last === 'miss' ? 'miss' : 'ok', t: num(v.t), ms: num(v.ms) };
       save(); $('#imp').value = ''; msg.textContent = 'Backup loaded.'; restoreImp(); renderPegs(); startSession(); } }, 'Yes, load it'),
     h('button', { class: 'btn', onclick: () => { restoreImp(); msg.textContent = ''; } }, 'Cancel'));
 });
@@ -479,10 +486,10 @@ MON.forEach((m, i) => pmSel.append(h('option', { value: i }, m)));
 const fillDays = () => { const v = pdSel.value; pdSel.replaceChildren(); for (let d = 1; d <= DIM[+pmSel.value]; d++) pdSel.append(h('option', { value: d }, d)); if (v && +v <= DIM[+pmSel.value]) pdSel.value = v; };
 pmSel.addEventListener('change', fillDays); fillDays();
 const daysUntil = (m, d) => { const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let b = new Date(t.getFullYear(), m, d); if (m === 1 && d === 29 && b.getMonth() !== 1) b = new Date(t.getFullYear(), 2, 1); if (b < t) b = new Date(t.getFullYear() + 1, m, d); return Math.round((b - t) / 864e5); };
-const personScene = p => { const k = key(p.m, p.d), e = entry(k); return e && e.n ? sceneText(k, p.name) + (e.h ? ': ' + e.h : '') : p.name + ' + ' + pegName(p.m) + '. No star for ' + label(k) + ' yet.'; };
+const personScene = p => { const k = key(p.m, p.d), e = entry(k); return e && e.n ? sceneText(k, p.name) + (e.h ? ': ' + e.h : '') : p.name + ' + ' + pegName(p.m) + '. No celebrity for ' + label(k) + ' yet.'; };
 const renderPeople = () => {
   const L = $('#plist'); L.replaceChildren();
-  if (!S.people.length) L.append(h('li', {}, h('span', { class: 'muted', style: 'grid-column:1/-1' }, 'No one yet. Add a friend and you get their scene: them, the month peg and their star.')));
+  if (!S.people.length) L.append(h('li', {}, h('span', { class: 'muted', style: 'grid-column:1/-1' }, 'No one yet. Add a friend and you get their scene: them, the month peg and the celebrity on their date.')));
   S.people.slice().sort((a, b) => daysUntil(a.m, a.d) - daysUntil(b.m, b.d)).forEach(p => { const du = daysUntil(p.m, p.d);
     L.append(h('li', {}, h('div', {}, h('div', { class: 'who' }, p.name), h('div', { class: 'pw' }, MON[p.m] + ' ' + p.d + (du === 0 ? ' · today' : du <= 14 ? ' · in ' + du + ' day' + (du === 1 ? '' : 's') : ''))),
       h('button', { class: 'x', 'aria-label': 'Remove ' + p.name, onclick: () => { S.people = S.people.filter(x => x !== p); save(); renderPeople(); } }, 'Remove'),
@@ -513,7 +520,6 @@ const go = v => { Object.entries(views).forEach(([k, s]) => $(s).hidden = k !== 
 $('#nav').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) go(b.dataset.v); });
 
 startSession();
-addEventListener('resize', () => fit($('#starTxt')));
 if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>

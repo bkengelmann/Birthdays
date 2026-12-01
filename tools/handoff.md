@@ -420,6 +420,42 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Nov 29 | Howie Mandel | Rubber glove blown up on his bald head |
 | Nov 30 | Ben Stiller | Zoolander's Blue Steel pout |
 
+## December (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Dec 1 | Bette Midler | Hocus Pocus witch, red hair, buck teeth |
+| Dec 2 | Britney Spears | Schoolgirl braids, "...Baby One More Time" |
+| Dec 3 | Ozzy Osbourne | Biting the head off a bat |
+| Dec 4 | Jeff Bridges | The Dude bowling in jelly sandals, White Russian in hand |
+| Dec 5 | Walt Disney | Mustache, Mickey Mouse ears |
+| Dec 6 | Steven Wright | Deadpan stare, messy hair, one-liners |
+| Dec 7 | Larry Bird | Mustache, Celtics green, sinking a three |
+| Dec 8 | Jim Morrison | Shirtless curls, leather pants, Lizard King |
+| Dec 9 | Kirk Douglas | Deep chin dimple, Spartacus gladiator |
+| Dec 10 | Bobby Flay | Red hair, grilling over a wall of flame |
+| Dec 11 | Hailee Steinfeld | Hawkeye's protégé, drawing a bow |
+| Dec 12 | Frank Sinatra | Rat Pack tux, martini in hand, "My Way" |
+| Dec 13 | Taylor Swift | Sparkly Eras Tour bodysuit, glitter guitar |
+| Dec 14 | Nostradamus | Robed seer peering into a bowl of prophecy |
+| Dec 15 | Don Johnson | Miami Vice pastel suit, no socks |
+| Dec 16 | Beethoven | Wild hair, scowling at the piano, ear trumpet |
+| Dec 17 | Eugene Levy | Giant eyebrows, awkward American Pie dad |
+| Dec 18 | Brad Pitt | Fight Club, Tyler Durden with a bar of soap |
+| Dec 19 | Jake Gyllenhaal | Donnie Darko with Frank the creepy rabbit |
+| Dec 20 | Uri Geller | Bending a spoon with his mind |
+| Dec 21 | Samuel L. Jackson | Snakes on a plane, furious |
+| Dec 22 | Ralph Fiennes | Voldemort, no nose, wand raised |
+| Dec 23 | Eddie Vedder | Pearl Jam, flannel, growling into the mic |
+| Dec 24 | Ricky Martin | Livin' la Vida Loca hip shake |
+| Dec 25 | Jimmy Buffett | Margaritaville, parrot on his shoulder |
+| Dec 26 | Kit Harington | Jon Snow in a fur cloak, "Winter is coming" |
+| Dec 27 | Timothee Chalamet | Dune, riding a giant sandworm across the desert |
+| Dec 28 | Denzel Washington | Training Day, "King Kong ain't got nothin' on me!" |
+| Dec 29 | Ted Danson | Sam Malone pouring beers behind the Cheers bar |
+| Dec 30 | Tiger Woods | Red shirt, Sunday fist pump |
+| Dec 31 | Anthony Hopkins | Hannibal Lecter in his muzzle mask |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

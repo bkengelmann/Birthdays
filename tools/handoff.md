@@ -171,6 +171,42 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Apr 29 | Jerry Seinfeld | Standup mic, "what's the deal with..." |
 | Apr 30 | Willie Nelson | Long braids, bandana, guitar Trigger |
 
+## May (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| May 1 | Tim McGraw | Black cowboy hat, goatee |
+| May 2 | Dwayne "The Rock" Johnson | Raised eyebrow, bald, flexing |
+| May 3 | James Brown | Doing the splits, cape thrown over him |
+| May 4 | Audrey Hepburn | Little black dress, long cigarette holder |
+| May 5 | Henry Cavill | Superman, cape snapping |
+| May 6 | Sigmund Freud | Patient on the couch, cigar, notepad |
+| May 7 | Pyotr Tchaikovsky | Nutcracker soldier cracking a walnut |
+| May 8 | David Attenborough | Whispering beside a gorilla |
+| May 9 | Billy Joel | Piano Man at the bar piano, harmonica |
+| May 10 | Bono | Wraparound tinted shades, arms wide |
+| May 11 | Salvador Dali | Upturned mustache, melting clocks |
+| May 12 | Tony Hawk | Skateboard 900 spin off a half-pipe |
+| May 13 | Stevie Wonder | Dark glasses, swaying at the keys |
+| May 14 | George Lucas | Gray beard, flannel, lightsaber |
+| May 15 | L. Frank Baum | Wizard of Oz author, once kept a shop in Aberdeen, SD |
+| May 16 | Liberace | Candelabra on a sequined piano, fur cape |
+| May 17 | Bill Paxton | Chasing a tornado, "Game over, man!" |
+| May 18 | Pope John Paul II | Waving from the Popemobile bubble |
+| May 19 | Andre the Giant | Towering Fezzik, "Anybody want a peanut?" |
+| May 20 | Cher | Long black hair, "If I Could Turn Back Time" |
+| May 21 | Mr. T | Mohawk, gold chains, "I pity the fool!" |
+| May 22 | Arthur Conan Doyle | Sherlock's deerstalker and magnifying glass |
+| May 23 | Drew Carey | Thick glasses, Price Is Right skinny mic |
+| May 24 | Bob Dylan | Harmonica rack, curly hair, rasping |
+| May 25 | Mike Myers | Austin Powers, "Yeah, baby!" |
+| May 26 | John Wayne | Cowboy swagger, "Well, pilgrim" |
+| May 27 | Vincent Price | Sinister laugh from Thriller, cape |
+| May 28 | Ian Fleming | Bond creator, tuxedo and martini |
+| May 29 | John F. Kennedy | Waving from the open convertible |
+| May 30 | Mel Blanc | Voice of Bugs Bunny, "What's up, Doc?" |
+| May 31 | Clint Eastwood | Squint, poncho, "Make my day" |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

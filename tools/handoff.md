@@ -242,6 +242,42 @@ The person being memorized anchors the image. The month and date pegs are a fixe
 | Jun 29 | Gary Busey | Huge toothy grin, wild eyes |
 | Jun 30 | Mike Tyson | Face tattoo, singing "In the Air Tonight" |
 
+## July (loaded Dec 1, 2026)
+
+| Date | Celebrity | Image hook |
+| --- | --- | --- |
+| Jul 1 | Princess Diana | Tiara, the black "revenge dress" |
+| Jul 2 | Larry David | Bald with a fringe, "Pretty, pretty good" |
+| Jul 3 | Tom Cruise | Risky Business slide in socks |
+| Jul 4 | Post Malone | Face tattoos, braids, beer can |
+| Jul 5 | P. T. Barnum | Ringmaster's top hat under the big top |
+| Jul 6 | Sylvester Stallone | Rocky, arms up atop the museum steps |
+| Jul 7 | Ringo Starr | Shaking his head behind the drum kit |
+| Jul 8 | Kevin Bacon | Footloose dancing in a barn |
+| Jul 9 | Tom Hanks | Forrest Gump on a bench, box of chocolates |
+| Jul 10 | Nikola Tesla | Tesla coil throwing lightning |
+| Jul 11 | Lil' Kim | Purple one-shoulder outfit at the 1999 VMAs |
+| Jul 12 | Richard Simmons | Afro, striped tank top, Sweatin' to the Oldies |
+| Jul 13 | Harrison Ford | Indiana Jones, fedora and bullwhip |
+| Jul 14 | Gerald Ford | Stumbling down the Air Force One stairs |
+| Jul 15 | Rembrandt | Beret, palette, self-portrait |
+| Jul 16 | Will Ferrell | Buddy the Elf, yellow tights |
+| Jul 17 | David Hasselhoff | Baywatch, running with a red float |
+| Jul 18 | Vin Diesel | Bald, muscle car, "family" |
+| Jul 19 | Benedict Cumberbatch | Doctor Strange, glowing spell circles |
+| Jul 20 | Carlos Santana | Wailing guitar solo, eyes closed |
+| Jul 21 | Robin Williams | Blue Genie bursting from the lamp |
+| Jul 22 | Alex Trebek | Mustache, Jeopardy! answer board |
+| Jul 23 | Daniel Radcliffe | Harry Potter, round glasses, wand |
+| Jul 24 | Amelia Earhart | Leather flying cap and goggles, propeller plane |
+| Jul 25 | Matt LeBlanc | Joey, "How you doin'?" |
+| Jul 26 | Mick Jagger | Big lips, strutting, tongue logo |
+| Jul 27 | Maya Rudolph | Bridesmaids, in a wedding gown in the street |
+| Jul 28 | Jacqueline Kennedy Onassis | Pink pillbox hat, big sunglasses |
+| Jul 29 | Ken Burns | Slow zoom across an old photograph |
+| Jul 30 | Arnold Schwarzenegger | Terminator, sunglasses, "I'll be back" |
+| Jul 31 | Wesley Snipes | Blade, black trench coat, sword |
+
 ## Selection criteria
 
 When picking a celebrity for a given date:

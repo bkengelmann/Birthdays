@@ -26,6 +26,12 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 h1{font:700 34px/1.05 Oswald,Impact,sans-serif;letter-spacing:.01em;margin:0;color:var(--brass);text-transform:uppercase}
 h2{font:600 22px/1.15 Oswald,Impact,sans-serif;margin:0 0 10px;color:var(--brass);text-transform:uppercase;letter-spacing:.02em}
 .today{color:var(--dim);font-size:15px}
+.bkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--brass2);border-radius:14px;background:#2e2920}
+.bkbar[hidden]{display:none}
+.bkbar p{margin:0;flex:1 1 220px;font-size:14px;color:var(--ink)}
+.bkbar .btn{min-height:40px;padding:8px 14px}
+.bkmore{margin-top:12px}
+.bkmore summary{cursor:pointer;color:var(--dim);font-size:14px;min-height:32px}
 .today b{color:var(--ink);font-weight:600}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .seg{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
@@ -195,6 +201,7 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <h1>Birthday Stars</h1>
     <div class="today" id="today"></div>
   </header>
+  <div class="bkbar" id="bkbar" role="status" hidden></div>
 
   <section class="view" id="v-train">
     <div class="controls">
@@ -243,13 +250,19 @@ nav button[aria-current=page]{color:var(--brass);box-shadow:inset 0 2px 0 var(--
     <div class="panel" style="margin-top:18px" id="progress"></div>
     <div class="panel" style="margin-top:18px">
       <h2>Backup</h2>
-      <p class="muted">Your celebrities, pegs, people and drill progress live in this browser only. Copy the backup somewhere safe now and then.</p>
+      <p class="muted">Your celebrities, pegs, people and drill progress live on this phone only. Save a backup file to Files or iCloud Drive, and the app reminds you when there is something new to save.</p>
+      <p class="muted" id="bkLast"></p>
+      <div class="acts"><button class="btn main" id="saveFile">Save backup file</button><button class="btn" id="openFile">Load backup file</button></div>
+      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+      <div class="acts" id="bkAsk"></div>
+      <p class="muted" id="impMsg"></p>
+      <details class="bkmore" id="bkMore"><summary>Copy and paste instead</summary>
       <textarea id="exp" readonly aria-label="Backup text"></textarea>
       <div class="acts"><button class="btn" id="copyExp">Copy backup</button></div>
       <label for="imp">Paste a backup to load it</label>
       <textarea id="imp"></textarea>
       <div class="acts" id="impActs"><button class="btn" id="loadImp">Load backup</button></div>
-      <p class="muted" id="impMsg"></p>
+      </details>
     </div>
   </section>
 
@@ -322,7 +335,8 @@ try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw
 delete S.pegs; /* holiday-era pegs from v1-v3 */
 if (!Array.isArray(S.mp) || S.mp.length !== 12) S.mp = Array(12).fill('');
 if (!Array.isArray(S.dp) || S.dp.length !== 32) S.dp = Array(32).fill('');
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (!S.bk || typeof S.bk !== 'object') S.bk = { last: 0, sig: '', snooze: 0, since: Date.now() };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} refreshBk(); };
 
 const pegName = m => S.mp[m] || PEG_DEF[m][0];
 const dayName = d => S.dp[d] || DAY_DEF[d];
@@ -527,14 +541,51 @@ const renderProgress = (asking) => {
       : h('button', { class: 'btn', id: 'resetStats', onclick: () => renderProgress(true) }, 'Reset drill progress')));
 };
 const exportText = () => { $('#exp').value = JSON.stringify({ app: 'birthday-stars', v: 3, saved: new Date().toISOString().slice(0, 10), edits: S.edits, people: S.people, mp: S.mp, dp: S.dp, stats: S.stats }); };
-$('#copyExp').addEventListener('click', () => { const t = $('#exp'); const ok = () => { $('#copyExp').textContent = 'Copied'; setTimeout(() => $('#copyExp').textContent = 'Copy backup', 1500); };
+/* ---------- backup ---------- */
+const DAY = 864e5;
+const bkSig = () => JSON.stringify([S.edits, S.people, S.mp, S.dp]);
+const bkHasData = () => Object.keys(S.edits).length > 0 || S.people.length > 0 || S.mp.some(Boolean) || S.dp.some(Boolean);
+const bkDirty = () => bkHasData() && bkSig() !== S.bk.sig;
+const bkDue = () => !bkDirty() && (bkHasData() || Object.keys(S.stats).length > 0) && Date.now() - (S.bk.last || S.bk.since || Date.now()) > 30 * DAY;
+const localDay = (t = Date.now()) => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const markBk = () => { S.bk.last = Date.now(); S.bk.sig = bkSig(); S.bk.snooze = 0; save(); };
+function refreshBk() {
+  const bar = $('#bkbar'), last = $('#bkLast');
+  if (last) last.textContent = S.bk.last ? 'Last backup saved ' + new Date(S.bk.last).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + (bkDirty() ? ', and you have changes since then.' : '.') : 'No backup saved yet.';
+  if (!bar) return;
+  const dirty = bkDirty(), due = bkDue();
+  if ((!dirty && !due) || Date.now() < (S.bk.snooze || 0)) { bar.hidden = true; bar.replaceChildren(); return; }
+  bar.replaceChildren(h('p', {}, dirty ? 'You have changed celebrities, pegs or people since your last backup.' : S.bk.last ? 'It has been a month since your last backup.' : 'You have not saved a backup yet.'),
+    h('button', { class: 'btn main', id: 'bkNow', onclick: () => saveFile() }, 'Save backup'),
+    h('button', { class: 'btn', id: 'bkLater', onclick: () => { S.bk.snooze = Date.now() + 3 * DAY; save(); } }, 'Later'));
+  bar.hidden = false;
+}
+const downloadFile = (txt, name) => { const a = h('a', { href: URL.createObjectURL(new Blob([txt], { type: 'application/json' })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const saveFile = () => {
+  exportText(); const txt = $('#exp').value, name = 'birthday-stars-backup-' + localDay() + '.json', msg = $('#impMsg');
+  const fallback = () => {
+    try { downloadFile(txt, name); markBk(); msg.textContent = 'Backup file saved as ' + name + '.'; }
+    catch (e) { $('#bkMore').open = true; $('#exp').select(); msg.textContent = 'This browser cannot save files. Copy the backup below instead.'; }
+  };
+  for (const type of ['application/json', 'text/plain']) {
+    let f; try { f = new File([txt], name, { type }); } catch (e) { break; }
+    let can = false; try { can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) {}
+    if (!can) continue;
+    return navigator.share({ files: [f] }).then(() => { markBk(); msg.textContent = 'Backup saved.'; },
+      e => { if (!e || e.name !== 'AbortError') fallback(); });
+  }
+  fallback();
+};
+$('#saveFile').addEventListener('click', () => saveFile());
+$('#copyExp').addEventListener('click', () => { const t = $('#exp'); const ok = () => { markBk(); $('#copyExp').textContent = 'Copied'; setTimeout(() => $('#copyExp').textContent = 'Copy backup', 1500); };
   try { navigator.clipboard.writeText(t.value).then(ok, () => t.select()); } catch (e) { t.select(); } });
 const loadBtn = $('#loadImp');
-const restoreImp = () => $('#impActs').replaceChildren(loadBtn);
-loadBtn.addEventListener('click', () => {
-  const msg = $('#impMsg'); let o; try { o = JSON.parse($('#imp').value); } catch (e) { msg.textContent = 'That text is not a backup from this app.'; return; }
-  if (!o || o.app !== 'birthday-stars' || typeof o.edits !== 'object' || !Array.isArray(o.people)) { msg.textContent = 'That text is not a backup from this app.'; return; }
-  $('#impActs').replaceChildren(h('span', { class: 'muted', style: 'align-self:center' }, 'Replace everything here with this backup?'),
+const restoreImp = () => $('#bkAsk').replaceChildren();
+const askLoad = text => {
+  const msg = $('#impMsg'); let o; try { o = JSON.parse(text); } catch (e) { msg.textContent = 'That is not a backup from this app.'; return; }
+  if (!o || o.app !== 'birthday-stars' || typeof o.edits !== 'object' || !Array.isArray(o.people)) { msg.textContent = 'That is not a backup from this app.'; return; }
+  msg.textContent = '';
+  $('#bkAsk').replaceChildren(h('span', { class: 'muted', style: 'align-self:center' }, 'Replace everything here with this backup' + (o.saved ? ' from ' + o.saved : '') + '?'),
     h('button', { class: 'btn main', id: 'impYes', onclick: () => {
       const clean = v => typeof v === 'string' ? v.slice(0, 120) : '';
       S.edits = {}; for (const [k, v] of Object.entries(o.edits || {})) if (ALL.includes(k)) S.edits[k] = v ? { n: clean(v.n), h: clean(v.h) } : null;
@@ -543,8 +594,15 @@ loadBtn.addEventListener('click', () => {
       S.dp = Array.isArray(o.dp) && o.dp.length === 32 ? o.dp.map(clean) : Array(32).fill('');
       S.stats = {}; const num = v => Number.isFinite(v) ? v : 0;
       if (o.stats && typeof o.stats === 'object') for (const [k, v] of Object.entries(o.stats)) if (ALL.includes(k) && v && typeof v === 'object') S.stats[k] = { n: num(v.n), ok: num(v.ok), miss: num(v.miss), st: num(v.st), last: v.last === 'miss' ? 'miss' : 'ok', t: num(v.t), ms: num(v.ms) };
-      save(); $('#imp').value = ''; msg.textContent = 'Backup loaded.'; restoreImp(); renderPegs(); startSession(); } }, 'Yes, load it'),
+      $('#imp').value = ''; markBk(); msg.textContent = 'Backup loaded.'; restoreImp(); renderPegs(); startSession(); } }, 'Yes, load it'),
     h('button', { class: 'btn', onclick: () => { restoreImp(); msg.textContent = ''; } }, 'Cancel'));
+  $('#bkAsk').scrollIntoView && $('#bkAsk').scrollIntoView({ block: 'nearest' });
+};
+loadBtn.addEventListener('click', () => askLoad($('#imp').value));
+$('#openFile').addEventListener('click', () => { $('#bkFile').value = ''; $('#bkFile').click(); });
+$('#bkFile').addEventListener('change', () => {
+  const f = $('#bkFile').files && $('#bkFile').files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => askLoad(String(r.result)); r.onerror = () => { $('#impMsg').textContent = 'That file could not be read.'; }; r.readAsText(f);
 });
 
 /* ---------- people ---------- */
@@ -587,6 +645,7 @@ const go = v => { Object.entries(views).forEach(([k, s]) => $(s).hidden = k !== 
 $('#nav').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) go(b.dataset.v); });
 
 startSession();
+refreshBk();
 if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>

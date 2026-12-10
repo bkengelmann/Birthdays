@@ -135,5 +135,56 @@ click($('#resetYes')); ok(Object.keys(store().stats).length === 0 && /Not drille
 click($('nav button[data-v="train"]')); click($('#modes button[data-m="scene"]')); click($('#bShow')); click($('#bGot'));
 click($('nav button[data-v="cal"]')); click($('nav button[data-v="train"]')); ok(/Card 2 of/.test($('#answers').textContent), 'session survives a tab switch');
 ok(/user-scalable=no/.test(src) && /touch-action:manipulation/.test(src), 'zoom fix kept');
-console.log(errors.length ? errors.join('\n') : 'no script errors');
-console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail || errors.length ? 1 : 0);
+// backup: banner, share-sheet save, later, file load, old data, monthly reminder
+const tick = () => new Promise(r => setTimeout(r, 20));
+const mkDom = preset => new JSDOM(html, { url: 'https://example.test/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
+  beforeParse(win) { if (preset) win.localStorage.setItem('birthday-stars-v1', JSON.stringify(preset)); } });
+(async () => {
+  ok($('#bkbar').hidden && store().bk && store().bk.sig, 'after loading a backup, no banner and backup marked');
+  click($('nav button[data-v="pegs"]'));
+  const d5 = $('#dpeg5'); d5.value = 'Oil'; d5.dispatchEvent(new w.Event('change'));
+  ok(!$('#bkbar').hidden && /changed celebrities, pegs or people/.test($('#bkbar').textContent) && /changes since then/.test($('#bkLast').textContent), 'change shows the backup banner');
+  let shared = null; w.navigator.canShare = o => !!(o && o.files && o.files.length); w.navigator.share = o => { shared = o.files[0]; return Promise.resolve(); };
+  click($('#bkNow')); await tick();
+  const txt = shared ? await shared.text() : '{}';
+  ok(shared && /^birthday-stars-backup-\d{4}-\d\d-\d\d\.json$/.test(shared.name) && JSON.parse(txt).dp[5] === 'Oil', 'Save backup opens the share sheet with a dated .json file: ' + (shared && shared.name));
+  ok($('#bkbar').hidden && store().bk.last > Date.now() - 60000 && /Last backup saved/.test($('#bkLast').textContent), 'after saving, banner gone and date shown');
+  w.navigator.share = () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' }));
+  const e5 = $('#dpeg5'); e5.value = 'Ale'; e5.dispatchEvent(new w.Event('change')); const lastBefore = store().bk.last;
+  click($('#saveFile')); await tick();
+  ok(!$('#bkbar').hidden && store().bk.last === lastBefore, 'cancelled share sheet does not count as a backup');
+  click($('#bkLater')); ok($('#bkbar').hidden && store().bk.snooze > Date.now() + 2 * 864e5, 'Later hides the banner for 3 days');
+  ok(!('bk' in JSON.parse($('#exp').value)), 'backup file has no reminder bookkeeping');
+  // old data from before this update: celebrities kept, banner shows, Day 7 is Key
+  const old = { edits: { '03-07': { n: 'Test Star', h: 'Test hook' } }, stats: {}, people: [{ name: 'Erin', m: 2, d: 7 }], mp: Array(12).fill(''), dp: Array(32).fill('') };
+  const d2 = mkDom(old), w2 = d2.window, q2 = s => w2.document.querySelector(s);
+  ok(!q2('#bkbar').hidden && /changed/.test(q2('#bkbar').textContent), 'old data without a backup gets the banner');
+  w2.document.querySelector('nav button[data-v="cal"]').dispatchEvent(new w2.MouseEvent('click', { bubbles: true })); const mar = [...w2.document.querySelectorAll('#mtabs button')][2]; if (mar) mar.dispatchEvent(new w2.MouseEvent('click', { bubbles: true }));
+  ok(/Test Star/.test(w2.document.body.textContent) && JSON.parse(w2.localStorage.getItem('birthday-stars-v1')).edits['03-07'].n === 'Test Star', 'your own celebrities survive the update');
+  // no share sheet and no file saving: falls back to copy box
+  q2('#saveFile').dispatchEvent(new w2.MouseEvent('click', { bubbles: true }));
+  ok(q2('#bkMore').open && /Copy the backup below/.test(q2('#impMsg').textContent), 'without file saving it opens the copy box');
+  // load a backup file
+  const file = new w2.File([txt], 'birthday-stars-backup.json', { type: 'application/json' });
+  Object.defineProperty(q2('#bkFile'), 'files', { value: [file], configurable: true });
+  q2('#bkFile').dispatchEvent(new w2.Event('change')); await tick();
+  ok(q2('#impYes') && /Replace everything here with this backup from \d{4}-/.test(q2('#bkAsk').textContent), 'Load backup file asks before replacing');
+  q2('#impYes').dispatchEvent(new w2.MouseEvent('click', { bubbles: true }));
+  const s2 = JSON.parse(w2.localStorage.getItem('birthday-stars-v1'));
+  ok(s2.dp[5] === 'Oil' && !s2.edits['03-07'] && q2('#bkbar').hidden && /Backup loaded/.test(q2('#impMsg').textContent), 'backup file loaded, banner gone');
+  q2('#bkFile').dispatchEvent(new w2.Event('change'));
+  Object.defineProperty(q2('#bkFile'), 'files', { value: [new w2.File(['hello'], 'x.json')], configurable: true });
+  q2('#bkFile').dispatchEvent(new w2.Event('change')); await tick();
+  ok(/not a backup/.test(q2('#impMsg').textContent), 'wrong file rejected');
+  // monthly reminder when nothing changed
+  const sigOf = o => JSON.stringify([o.edits, o.people, o.mp, o.dp]);
+  const mon = { edits: old.edits, stats: {}, people: old.people, mp: old.mp, dp: old.dp };
+  mon.bk = { last: Date.now() - 40 * 864e5, sig: sigOf(mon), snooze: 0, since: Date.now() - 90 * 864e5 };
+  const d3 = mkDom(mon);
+  ok(!d3.window.document.querySelector('#bkbar').hidden && /a month since your last backup/.test(d3.window.document.querySelector('#bkbar').textContent), 'monthly reminder after 30 days');
+  mon.bk.last = Date.now() - 5 * 864e5; const d4 = mkDom(mon);
+  ok(d4.window.document.querySelector('#bkbar').hidden, 'no reminder when backed up recently');
+  const d6 = mkDom(null); ok(d6.window.document.querySelector('#bkbar').hidden, 'fresh install shows no banner');
+  console.log(errors.length ? errors.join('\n') : 'no script errors');
+  console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail || errors.length ? 1 : 0);
+})().catch(e => { console.log('TEST CRASH', e); process.exit(1); });

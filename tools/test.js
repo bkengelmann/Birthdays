@@ -110,6 +110,7 @@ click($('nav button[data-v="pegs"]'));
 ok(/of 366 dates/.test($('#progress').textContent) && /Missed last time/.test($('#progress').textContent), 'progress panel: ' + $('#progress .muted').textContent);
 ok($$('#pegs .pegc').length === 12 && $$('#dpegs .pegc').length === 31 && $$('#v-pegs .pegc svg use').length === 43, 'pegs page: 12 month and 31 day pegs, all drawn');
 ok(/Major: t\/d \+ r/.test($$('#dpegs .pegc')[13].textContent) && $('#dpeg14').value === 'Deer', 'day 14 is Deer, t/d + r');
+ok(/Major: k\/g/.test($$('#dpegs .pegc')[6].textContent) && $('#dpeg7').value === 'Key' && $$('#dpegs .pegc')[6].querySelector('use').getAttribute('href') === '#dp-7', 'day 7 is Key, k/g, with its emblem');
 ok(/Major: n \+ k\/g/.test($$('#dpegs .pegc')[26].textContent) && $('#dpeg27').value === 'Nuke' && $$('#dpegs .pegc')[26].querySelector('use').getAttribute('href') === '#dp-27', 'day 27 is Nuke, n + k/g, with its emblem');
 const p2 = $('#peg2'); p2.value = 'Leprechaun'; p2.dispatchEvent(new w.Event('change'));
 ok(store().mp[2] === 'Leprechaun' && /1 changed by you/.test($('#pegNote').textContent), 'custom peg saved');
